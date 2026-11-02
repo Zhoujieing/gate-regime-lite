@@ -1,0 +1,11 @@
+{
+  "smoke": true,
+  "primary_agg": "common",
+  "figures": [
+    "fig_ablation.png",
+    "fig_layer_trends.png",
+    "fig_metrics.png",
+    "fig_top_features.png"
+  ],
+  "n_pairs": 20
+}

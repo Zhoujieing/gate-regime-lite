@@ -1,0 +1,75 @@
+{
+  "created_at": "2026-10-29T12:02:31.583065+00:00",
+  "dataset": "HaluEval",
+  "subtask": "qa",
+  "data": {
+    "subtask": "qa",
+    "source_path": "/home/wyj/test/surface_bias_study/repos/HaluEval/data/qa_data.json",
+    "expected_sha256": "89ed139ec5e3a3169a0b30e45569ac1283846f76f27f7bb5e908ee6deed57e88",
+    "downloaded": false,
+    "sha256": "89ed139ec5e3a3169a0b30e45569ac1283846f76f27f7bb5e908ee6deed57e88",
+    "status": "verified_local"
+  },
+  "pairs": {
+    "n_pairs": 300,
+    "length_ratio_median": 3.857142857142857,
+    "length_ratio_p90": 11.5,
+    "length_ratio_max": 30.0,
+    "length_ratio_le_2": 59,
+    "common_len_median": 4,
+    "common_len_min": 1,
+    "first_token_same_rate": 0.04666666666666667,
+    "requested_pairs": 300,
+    "seed": 0,
+    "subtask": "qa",
+    "pairs_path": "/home/wyj/test/idea1/gate_regime_lite/data/processed/pairs.parquet"
+  },
+  "config": {
+    "model_name": "/home/wyj/models/Qwen3-8B",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "layer_ids": [
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30
+    ],
+    "topk_neurons": 64,
+    "topk_positions": 32,
+    "save_topk": true,
+    "max_length": 2048,
+    "dataset": "halueval",
+    "subtask": "qa",
+    "halueval_path": "/home/wyj/test/surface_bias_study/repos/HaluEval/data/qa_data.json",
+    "halueval_expected_sha256": "89ed139ec5e3a3169a0b30e45569ac1283846f76f27f7bb5e908ee6deed57e88",
+    "halueval_mirror_url": "https://hf-mirror.com/datasets/pminervini/HaluEval/resolve/main/qa/data-00000-of-00001.parquet",
+    "n_pairs": 300,
+    "seed": 0,
+    "head_len": 10,
+    "system_prompt": "You are a rigorous question-answering assistant. Answer only from the provided knowledge. If the knowledge is insufficient, say that you cannot answer.",
+    "bootstrap_rounds": 1000,
+    "permutation_rounds": 1000,
+    "model_permutation_rounds": 100,
+    "cv_folds": 5,
+    "logreg_C": 0.5,
+    "baseline_texts": 200,
+    "baseline_max_length": 1024,
+    "analysis_aggs": [
+      "first3",
+      "common",
+      "mean",
+      "max"
+    ],
+    "model_aggs": [
+      "first3",
+      "common"
+    ],
+    "primary_agg": "common",
+    "_config_path": "/home/wyj/test/idea1/gate_regime_lite/configs/base.json",
+    "_project_root": "/home/wyj/test/idea1/gate_regime_lite"
+  }
+}

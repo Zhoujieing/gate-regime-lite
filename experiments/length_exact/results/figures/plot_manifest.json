@@ -1,0 +1,12 @@
+{
+  "smoke": false,
+  "primary_agg": "common",
+  "figures": [
+    "fig_ablation.png",
+    "fig_layer_trends.png",
+    "fig_metrics.png",
+    "fig_top_features.png",
+    "fig_top_features_length_adjusted.png"
+  ],
+  "n_pairs": 152
+}

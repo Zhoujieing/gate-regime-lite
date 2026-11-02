@@ -1,0 +1,152 @@
+{
+  "model_name": "/home/wyj/models/Qwen3-8B",
+  "n_layers": 36,
+  "d_ff": 12288,
+  "layer_ids": [
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+  ],
+  "device": "cuda:0",
+  "versions": {
+    "torch": "2.7.0+cu126",
+    "transformers": "4.51.3",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "sklearn": "1.7.2",
+    "pyarrow": "25.0.1"
+  },
+  "gpu": {
+    "available": true,
+    "current_device": 0,
+    "name": "NVIDIA A800 80GB PCIe",
+    "total_memory_gb": 84.99,
+    "visible_devices": "2"
+  },
+  "mlp_recompute_maxdiff": 0.0,
+  "gate_min": -9.125,
+  "gate_neg_frac": 0.779283344745636,
+  "rho_sum_max_err": 1.1920928955078125e-07,
+  "capture_shapes": {
+    "16": {
+      "rho_pp": [
+        6
+      ],
+      "rho_pn": [
+        6
+      ],
+      "rho_np": [
+        6
+      ],
+      "rho_nn": [
+        6
+      ],
+      "gate_open_rate": [
+        6
+      ],
+      "pos_mass_frac": [
+        6
+      ],
+      "neg_mass_frac": [
+        6
+      ],
+      "abs_mass": [
+        6
+      ],
+      "kappa_echo": [
+        6
+      ],
+      "pi_pp": [
+        6
+      ],
+      "pi_pn": [
+        6
+      ],
+      "pi_np": [
+        6
+      ],
+      "pi_nn": [
+        6
+      ],
+      "strong_nn_share": [
+        6
+      ],
+      "rho_sum": [
+        6
+      ],
+      "valid": [
+        6
+      ],
+      "input_abs_mean": [
+        6
+      ],
+      "topk_pos_idx": [
+        6,
+        16
+      ],
+      "topk_pos_val": [
+        6,
+        16
+      ],
+      "topk_neg_idx": [
+        6,
+        16
+      ],
+      "topk_neg_val": [
+        6,
+        16
+      ],
+      "topk_n_positions": []
+    }
+  },
+  "prompt_prefix_maxdiff": 0.0,
+  "pair": {
+    "pair_id": "qa-000000",
+    "correct": "Arthur's Magazine",
+    "hallucinated": "First for Women was started first.",
+    "ans_start": 111,
+    "len_correct": 3,
+    "len_hallucinated": 7,
+    "common_len": 3
+  },
+  "provenance": {
+    "subtask": "qa",
+    "source_path": "/home/wyj/test/surface_bias_study/repos/HaluEval/data/qa_data.json",
+    "expected_sha256": "89ed139ec5e3a3169a0b30e45569ac1283846f76f27f7bb5e908ee6deed57e88",
+    "downloaded": false,
+    "sha256": "89ed139ec5e3a3169a0b30e45569ac1283846f76f27f7bb5e908ee6deed57e88",
+    "status": "verified_local"
+  },
+  "generation": {
+    "answer_text": "Arthur's Magazine was started first. It",
+    "n_tokens": 8,
+    "pred": [
+      59662,
+      594,
+      21451,
+      572,
+      3855,
+      1156,
+      13,
+      1084
+    ],
+    "answer_ids": [
+      59662,
+      594,
+      21451,
+      572,
+      3855,
+      1156,
+      13,
+      1084
+    ],
+    "match_rate": 1.0,
+    "capture_len": 8
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "created_at": "2026-10-29T12:04:07.758336+00:00",
+  "config": {
+    "model_name": "/home/wyj/models/Qwen3-8B",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "layer_ids": [
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30
+    ],
+    "topk_neurons": 64,
+    "topk_positions": 32,
+    "save_topk": true,
+    "max_length": 2048,
+    "dataset": "halueval",
+    "subtask": "qa",
+    "halueval_path": "/home/wyj/test/surface_bias_study/repos/HaluEval/data/qa_data.json",
+    "halueval_expected_sha256": "89ed139ec5e3a3169a0b30e45569ac1283846f76f27f7bb5e908ee6deed57e88",
+    "halueval_mirror_url": "https://hf-mirror.com/datasets/pminervini/HaluEval/resolve/main/qa/data-00000-of-00001.parquet",
+    "n_pairs": 300,
+    "seed": 0,
+    "head_len": 10,
+    "system_prompt": "You are a rigorous question-answering assistant. Answer only from the provided knowledge. If the knowledge is insufficient, say that you cannot answer.",
+    "bootstrap_rounds": 1000,
+    "permutation_rounds": 1000,
+    "model_permutation_rounds": 100,
+    "cv_folds": 5,
+    "logreg_C": 0.5,
+    "baseline_texts": 200,
+    "baseline_max_length": 1024,
+    "analysis_aggs": [
+      "first3",
+      "common",
+      "mean",
+      "max"
+    ],
+    "model_aggs": [
+      "first3",
+      "common"
+    ],
+    "primary_agg": "common",
+    "_config_path": "/home/wyj/test/idea1/gate_regime_lite/configs/base.json",
+    "_project_root": "/home/wyj/test/idea1/gate_regime_lite"
+  },
+  "versions": {
+    "torch": "2.7.0+cu126",
+    "transformers": "4.51.3",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "sklearn": "1.7.2",
+    "pyarrow": "25.0.1"
+  },
+  "gpu": {
+    "available": true,
+    "current_device": 0,
+    "name": "NVIDIA A800 80GB PCIe",
+    "total_memory_gb": 84.99,
+    "visible_devices": "2"
+  },
+  "n_pairs_requested": 300,
+  "n_pairs_collected_this_run": 300,
+  "n_pairs_in_manifest": 300,
+  "n_sequences": 600,
+  "skipped": []
+}

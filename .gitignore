@@ -1,0 +1,99 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-wheel-metadata/
+site-build/
+*.so
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints
+*.ipynb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data files (large)
+*.npz
+*.parquet
+*.csv
+*.jsonl
+!experiments/*/results/*.csv
+!results/*.csv
+
+# Model files
+*.bin
+*.safetensors
+*.ckpt
+models/
+
+# Logs
+*.log
+logs/
+tmp/
+/tmp/*
+!/tmp/opencode
+
+# Experiments raw data (large)
+experiments/*/raw*
+experiments/*/data/
+
+# Results figures (can be regenerated)
+experiments/*/results/fig/
+
+# Python
+*.pth
+
+# Node
+node_modules/
+npm-debug.log
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pytest
+.pytest_cache/
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+
+# Environment
+.env
+.env.local
+
+# Sage
+.sagemath/
+
+# ipython
+.ipynb_checkpoints/
+
+# agenta
+.agenta/
