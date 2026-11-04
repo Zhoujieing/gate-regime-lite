@@ -36,6 +36,8 @@ def load_model(cfg: Dict[str, Any]) -> Tuple[AutoModelForCausalLM, AutoTokenizer
         "torch_dtype": dtype,
         "low_cpu_mem_usage": True,
     }
+    if cfg.get("attn_implementation"):
+        kwargs["attn_implementation"] = cfg["attn_implementation"]
     if dm is not None:
         kwargs["device_map"] = dm
     logger.info("loading model %s (dtype=%s, device_map=%s)", model_name, dtype, dm)

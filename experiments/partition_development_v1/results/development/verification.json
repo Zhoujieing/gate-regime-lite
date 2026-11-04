@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "n_cases": 32,
+  "all_entity_ids_match_frozen_data": true,
+  "source_hashes_unchanged_since_launch": true,
+  "full_forward_calls": 1452,
+  "matched_direction_seed_combinations": 492,
+  "maximum_relative_norm_error": 0.01897932498555933,
+  "unmatched_seed_pairs": [
+    {
+      "case_id": "development-005",
+      "seed": "0",
+      "reasons": {
+        "K": "insufficient_disjoint_active_or_inactive_coordinates",
+        "C": "insufficient_disjoint_active_or_inactive_coordinates"
+      }
+    },
+    {
+      "case_id": "development-005",
+      "seed": "1",
+      "reasons": {
+        "K": "insufficient_disjoint_active_or_inactive_coordinates",
+        "C": "insufficient_disjoint_active_or_inactive_coordinates"
+      }
+    },
+    {
+      "case_id": "development-005",
+      "seed": "2",
+      "reasons": {
+        "K": "insufficient_disjoint_active_or_inactive_coordinates",
+        "C": "insufficient_disjoint_active_or_inactive_coordinates"
+      }
+    },
+    {
+      "case_id": "development-005",
+      "seed": "3",
+      "reasons": {
+        "K": "insufficient_disjoint_active_or_inactive_coordinates",
+        "C": "insufficient_disjoint_active_or_inactive_coordinates"
+      }
+    },
+    {
+      "case_id": "development-005",
+      "seed": "4",
+      "reasons": {
+        "K": "insufficient_disjoint_active_or_inactive_coordinates",
+        "C": "insufficient_disjoint_active_or_inactive_coordinates"
+      }
+    },
+    {
+      "case_id": "development-005",
+      "seed": "5",
+      "reasons": {
+        "K": "insufficient_disjoint_active_or_inactive_coordinates",
+        "C": "insufficient_disjoint_active_or_inactive_coordinates"
+      }
+    },
+    {
+      "case_id": "development-005",
+      "seed": "6",
+      "reasons": {
+        "K": "insufficient_disjoint_active_or_inactive_coordinates",
+        "C": "insufficient_disjoint_active_or_inactive_coordinates"
+      }
+    },
+    {
+      "case_id": "development-005",
+      "seed": "7",
+      "reasons": {
+        "K": "insufficient_disjoint_active_or_inactive_coordinates",
+        "C": "insufficient_disjoint_active_or_inactive_coordinates"
+      }
+    },
+    {
+      "case_id": "development-020",
+      "seed": "3",
+      "reasons": {
+        "K": "native_count_or_norm_tolerance_not_met",
+        "C": "native_count_or_norm_tolerance_not_met"
+      }
+    },
+    {
+      "case_id": "development-020",
+      "seed": "7",
+      "reasons": {
+        "K": "native_count_or_norm_tolerance_not_met",
+        "C": "native_count_or_norm_tolerance_not_met"
+      }
+    }
+  ],
+  "scores_effects_recomputed": true,
+  "native_counts_verified_against_patch_diagnostics": true,
+  "confirmation_forward_calls": 0,
+  "unrelated_forward_calls": 0
+}

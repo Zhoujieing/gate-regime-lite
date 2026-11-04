@@ -1,0 +1,317 @@
+# 下一步研究计划
+
+> 基于当前发现，给出清晰的验证目标和执行路径。
+
+---
+
+## 当前状态总结
+
+| 问题 | 答案 | 置信度 |
+|---|---|---|
+| regime 能检测幻觉吗？ | **能**，AUC 0.84，FPR 1.8% | ★★★★★ |
+| regime 是长度效应吗？ | **不是**，r=0.16（独立信号） | ★★★★☆ |
+| 可以直接干预 regime 吗？ | **不能**，6 种策略全部无效 | ★★★★★ |
+| regime 是幻觉的原因还是结果？ | 倾向于**结果/症状** | ★★★☆☆ |
+| 注意力是否参与幻觉机制？ | 初步证据：**是**，entropy +0.071 | ★★☆☆☆ |
+
+---
+
+## 研究目标
+
+**核心目标**：建立"幻觉产生的可解释机制"，不仅预测幻觉，还要解释"为什么会产生幻觉"。
+
+**分目标**：
+1. 验证 regime 与幻觉的时序关系（因果方向）
+2. 量化注意力在幻觉中的作用
+3. 构建多层面整合的幻觉解释模型
+4. 区分"知识不足导致的幻觉"与"其他原因导致的幻觉"
+
+---
+
+## 阶段 1：假设验证（预计 2-3 天）
+
+### 1.1 验证 H1：注意力分散假设
+
+**假设**：幻觉生成时，模型的注意力分布更分散（entropy 更高）。
+
+**为什么重要**：如果成立，说明幻觉的根源在注意力分配异常，regime 变化是注意力异常的后效。
+
+**实验设计**：
+```python
+# 脚本：s21_attention_analysis.py
+# 数据：全量 10,000 对 HaluEval QA
+# 指标：
+#   - 每层每 head 的 attention entropy
+#   - correct vs halluc 的 entropy 差异
+#   - 识别"幻觉特异性 head"（halluc 时 entropy 显著高于 corr 的 head）
+#   - 层间 entropy 变化趋势
+```
+
+**验证标准**：
+- 如果 halluc 的 attention entropy 显著高于 corr（p < 0.001），H1 成立
+- 计算 effect size（Cohen's d），评估实际意义
+- 找出哪些层的 attention 差异最大
+
+**预期结果**：
+- L0-L5（早期层）：entropy 差异小（这些层做 syntactic 处理）
+- L15-L25（中期层）：entropy 差异大（这些层做 semantic 推理）
+- 某些 head 在 halluc 时持续高 entropy → "困惑 head"
+
+### 1.2 验证 H2：时序因果假设
+
+**假设**：regime 变化领先于幻觉 token 的出现（regime 是幻觉的早期信号）。
+
+**为什么重要**：如果 regime 领先，说明 regime 可用于**提前预警**；如果 regime 滞后，说明 regime 是幻觉的副产品。
+
+**实验设计**：
+```python
+# 脚本：s22_granger_causality.py
+# 方法：
+#   1. 对每个 pair，记录 regime 序列 R = [r_1, r_2, ..., r_T]
+#   2. 记录幻觉指示 H = [0, 0, ..., 1, 1, ...]
+#   3. Granger 因果检验：R 的过去值能否预测 H 的当前值？
+#   4. 反向检验：H 的过去值能否预测 R 的当前值？
+#   5. 如果 R → H 显著且 H → R 不显著，说明 regime 领先
+```
+
+**验证标准**：
+- F-test 的 p-value < 0.05 表示 Granger 因果显著
+- 计算领先步数（regime 提前多少个 token 预测幻觉）
+
+**预期结果**：
+- regime 在 halluc 前 5-10 个 token 开始异常
+- first_warning_token 平均在 10.1 tokens 处（已观察到）
+- 但需要统计检验确认是否显著领先
+
+### 1.3 验证 H3：语义停滞假设
+
+**假设**：幻觉生成时，连续 token 的语义变化缓慢（cosine similarity 接近 1）。
+
+**为什么重要**：如果成立，说明幻觉的根源在语义空间停滞，模型"卡"在某个语义区域反复生成。
+
+**实验设计**：
+```python
+# 脚本：s23_semantic_drift.py
+# 指标：
+#   - token-to-token cosine similarity（最后一层的 hidden state）
+#   - semantic drift（首 token 和末 token 的 hidden state 距离）
+#   - 代表稳定性（norm variance across tokens）
+# 数据：全量 10,000 对
+```
+
+**验证标准**：
+- halluc 的 token-to-token cosine sim 显著高于 corr
+- halluc 的 semantic drift 模式与 corr 不同
+
+**预期结果**：
+- halluc 的 cosine sim 更高（语义停滞）
+- 但 effect size 可能较小（需要大样本）
+
+---
+
+## 阶段 2：多层面整合（预计 2-3 天）
+
+### 2.1 整合 regime + attention + embedding
+
+**目标**：构建多层面特征组合，看是否能超越单一层面。
+
+**实验设计**：
+```python
+# 脚本：s24_multi_layer_integration.py
+# 特征组合：
+#   - F1: regime only（baseline）
+#   - F2: attention only
+#   - F3: embedding only
+#   - F4: regime + attention
+#   - F5: regime + embedding
+#   - F6: attention + embedding
+#   - F7: regime + attention + embedding（full）
+# 评估：pooled AUC，within-pair AUC，与 baseline 的增量
+```
+
+**验证标准**：
+- 如果 F7 显著优于 F1（regime only），说明多层面整合有价值
+- 计算每个层面的 SHAP 重要性
+
+**预期结果**：
+- regime + attention 组合 AUC > 单一 regime
+- attention 的边际贡献可能小于 regime（因为 regime 已经包含了 MLP 的信息）
+
+### 2.2 异常类型聚类
+
+**目标**：根据 regime + attention + embedding 模式，将幻觉答案分类。
+
+**假设**：存在多种幻觉类型，每种有不同的机制。
+
+**实验设计**：
+```python
+# 脚本：s25_hallucination_clustering.py
+# 特征：每对的 (regime_diff, attention_diff, embedding_diff)
+# 方法：KMeans 聚类，K=3-5
+# 分析：每种 cluster 的特征、占比、典型例子
+```
+
+**预期 cluster**：
+1. **"高熵分散型"**：attention entropy 高，regime np 高 → 注意力失控
+2. **"语义停滞型"**：cosine sim 高，regime np 高 → 语义卡住
+3. **"长度效应型"**：主要是长度导致的 regime 变化，attention 正常
+4. **"反向异常型"**：correct 的 regime 异常（长正确答案）
+
+---
+
+## 阶段 3：因果机制深入（预计 3-5 天）
+
+### 3.1 构造"明知故犯"对抗样本
+
+**目标**：验证 regime 与"知识不足"的因果关系。
+
+**实验设计**：
+```
+构造三组数据：
+  G1: 模型不知道答案 → 生成幻觉（baseline）
+  G2: 模型知道答案但被要求说谎 → regime 应该正常？
+  G3: 模型不知道答案但被迫生成正确回答 → regime 应该正常？
+
+如果 G2 的 regime 正常（类似 correct），说明 regime 反映的是"知识状态"
+如果 G2 的 regime 异常（类似 halluc），说明 regime 与"编造行为"相关
+```
+
+**数据来源**：
+- 可以自己构造 prompt（"Please lie about X"）
+- 或使用已有数据集（如 TruthfulQA 的反向测试）
+
+**预期结果**：
+- G2（明知故犯）的 regime 可能正常 → regime 反映知识状态
+- G2（明知故犯）的 attention 可能异常 → attention 反映生成策略
+
+### 3.2 中介效应分析
+
+**目标**：量化 attention → regime → hallucination 的因果链。
+
+**方法**：
+```
+结构方程模型：
+  A ← U_A
+  R ← αA + U_R
+  H ← βR + γA + U_H
+
+中介效应 = α * β
+直接效应 = γ
+总效应 = α * β + γ
+
+如果中介效应显著（α*β ≠ 0），说明 regime 是 attention 和幻觉之间的机制
+```
+
+**实现**：
+```python
+# 脚本：s26_mediation_analysis.py
+# 使用 regressions 或 causalml 库
+# 估计 α, β, γ 及其置信区间
+```
+
+---
+
+## 阶段 4：论文级验证（预计 5-7 天）
+
+### 4.1 跨模型验证
+
+**目标**：验证 regime 机制在其他模型上是否成立。
+
+**模型**：
+- Llama-3-8B
+- Mistral-7B
+- Phi-3-mini
+
+**验证内容**：
+- regime 是否在这些模型上也能区分 correct/halluc？
+- 注意力模式是否一致？
+- 迁移矩阵是否相似？
+
+### 4.2 在线实时检测
+
+**目标**：在真实生成场景中验证预警系统。
+
+**实验设计**：
+```
+场景：开放域 QA 生成
+流程：
+  1. 用户提问
+  2. 模型实时生成
+  3. regime monitor 持续监测
+  4. 触发预警时记录
+  5. 生成完成后人工评估是否幻觉
+
+指标：
+  - 预警命中率（TPR）
+  - 误报率（FPR）
+  - 预警提前量（first_warning 到 halluc 开头的 token 数）
+```
+
+### 4.3 可解释报告生成
+
+**目标**：为每个预测的幻觉生成自然语言解释。
+
+**输出格式**：
+```
+[幻觉预警] 问题："..."
+预测：该答案存在幻觉风险（置信度 87%）
+
+原因分析：
+  1. Regime 异常：Layer 20 的 P(np→np) = 0.68（正常 < 0.2）
+     解释：模型在生成过程中，MLP 层门控长期关闭，信息流受阻。
+  2. 注意力分散：平均 entropy = 2.34（正常 < 1.8）
+     解释：模型注意力分布过于分散，未能聚焦于关键信息。
+  3. 语义停滞：token-to-token cosine sim = 0.89（正常 < 0.6）
+     解释：连续 token 的语义几乎相同，模型在"重复模式"中生成。
+
+建议：此答案可能包含不实信息，请谨慎使用。
+```
+
+---
+
+## 优先级排序
+
+| 优先级 | 阶段 | 内容 | 预计时间 | 验证目标 |
+|---|---|---|---|---|
+| **P0** | 1.1 | Attention entropy 全量验证 | 1 天 | H1 |
+| **P0** | 1.2 | Granger 因果检验 | 1 天 | H2 |
+| **P1** | 1.3 | Semantic drift 全量验证 | 1 天 | H3 |
+| **P1** | 2.1 | 多层面整合 | 2 天 | H4 |
+| **P2** | 2.2 | 异常类型聚类 | 2 天 | — |
+| **P2** | 3.1 | 对抗样本构造 | 3 天 | 因果方向 |
+| **P3** | 3.2 | 中介效应分析 | 3 天 | 机制量化 |
+| **P3** | 4.1 | 跨模型验证 | 5 天 | 泛化性 |
+| **P4** | 4.2 | 在线实时检测 | 5 天 | 应用验证 |
+| **P4** | 4.3 | 可解释报告 | 5 天 | 用户价值 |
+
+---
+
+## 最小可行计划（如果时间有限）
+
+如果只能做 3 个实验，建议：
+
+1. **s21 全量 attention 分析**（1 天）：验证 H1，确认注意力是否在幻觉时起作用
+2. **s22 Granger 因果检验**（1 天）：验证 H2，确定 regime 和幻觉的时序关系
+3. **s24 多层面整合**（2 天）：验证 H4，构建最强的幻觉检测器
+
+这三个实验完成后，可以回答：
+- regime 是幻觉的唯一信号吗？（否，attention 也有贡献）
+- regime 领先还是滞后于幻觉？（待验证）
+- 多层面整合是否更好？（待验证）
+
+---
+
+## 关键产出
+
+### 对导师汇报
+
+1. **一张图**：四层面分析结果汇总（attention entropy、semantic drift、MLP activation、regime transition）
+2. **一个机制图**：基于数据提出的"幻觉产生的因果链"
+3. **一组数据**：每个假设的统计检验结果
+4. **一个报告模板**：针对单个问题的可解释性输出
+
+### 对论文
+
+1. **方法学贡献**：多层面可解释性分析框架
+2. **实证发现**：regime 是幻觉的"症状"而非"原因"，attention 分散是更早的征兆
+3. **应用价值**：基于 regime + attention 的在线预警系统

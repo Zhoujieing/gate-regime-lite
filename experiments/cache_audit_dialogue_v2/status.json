@@ -1,0 +1,10 @@
+{
+  "status": "incomplete",
+  "heartbeat_utc": "2026-11-02T17:42:15.809237+00:00",
+  "previous": {
+    "status": "running",
+    "heartbeat_utc": "2026-11-02T17:41:33.659234+00:00",
+    "phase": "legacy_feature_evaluation"
+  },
+  "reason": "process exited before successful completion; inspect log/traceback"
+}

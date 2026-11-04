@@ -1,0 +1,53 @@
+{
+  "seed": 0,
+  "bootstrap_rounds": 200,
+  "folds": 5,
+  "split": "StratifiedGroupKFold_by_pair_id",
+  "feature_groups": {
+    "length": [
+      "n_tokens"
+    ],
+    "semantic": [
+      "cosine_sim_mean",
+      "cosine_sim_std",
+      "semantic_drift",
+      "norm_mean",
+      "norm_std",
+      "norm_trend"
+    ],
+    "baseline": [
+      "n_tokens"
+    ],
+    "full": [
+      "n_tokens",
+      "cosine_sim_mean",
+      "cosine_sim_std",
+      "semantic_drift",
+      "norm_mean",
+      "norm_std",
+      "norm_trend"
+    ],
+    "length+semantic": [
+      "n_tokens",
+      "cosine_sim_mean",
+      "cosine_sim_std",
+      "semantic_drift",
+      "norm_mean",
+      "norm_std",
+      "norm_trend"
+    ],
+    "baseline+semantic": [
+      "n_tokens",
+      "cosine_sim_mean",
+      "cosine_sim_std",
+      "semantic_drift",
+      "norm_mean",
+      "norm_std",
+      "norm_trend"
+    ]
+  },
+  "input_rows": 19832,
+  "complete_pair_rows": 19832,
+  "legacy": false,
+  "interpretation": "development associations only; no causal, onset or online claims"
+}

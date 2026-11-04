@@ -1,0 +1,6 @@
+{
+  "status": "stopped_at_gate",
+  "reason": "GateFailure: development advance gate failed; confirmation remains unopened",
+  "thresholds_relaxed": false,
+  "traceback": "Traceback (most recent call last):\n  File \"/home/wyj/test/idea1/gate_regime_lite/src/grm/partition_development.py\", line 137, in main\n    if not report[\"advance_passed\"]:raise GateFailure(\"development advance gate failed; confirmation remains unopened\")\ngrm.partition_experiment.GateFailure: development advance gate failed; confirmation remains unopened\n"
+}

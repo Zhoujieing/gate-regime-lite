@@ -1,0 +1,6 @@
+{
+  "status": "stopped_at_gate",
+  "heartbeat_utc": "2026-11-02T12:13:27.380790+00:00",
+  "error": "GateFailure: development advance gate failed; confirmation remains unopened",
+  "confirmation_forward_calls": 0
+}

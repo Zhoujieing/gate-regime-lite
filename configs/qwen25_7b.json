@@ -1,0 +1,32 @@
+{
+    "model_name": "/home/wyj/test/iti/models/Qwen2.5-7B-Instruct",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "layer_ids": [
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26
+    ],
+    "topk_neurons": 64,
+    "topk_positions": 32,
+    "save_topk": true,
+    "max_length": 4096,
+    "dataset": "halueval",
+    "subtask": "qa",
+    "halueval_path": "/home/wyj/test/surface_bias_study/repos/HaluEval/data/qa_data.json",
+    "n_pairs": 100,
+    "seed": 0,
+    "head_len": 10,
+    "system_prompt": "You are a rigorous question-answering assistant. Answer only from the provided knowledge. If the knowledge is insufficient, say that you cannot answer.",
+    "bootstrap_rounds": 200,
+    "window": 10,
+    "np_loop_thresh": 0.2,
+    "warning_threshold": 1,
+    "hotpotqa_path": "/home/wyj/test/ICR-prob/outputs/hotpot_repo_v1_20261025_172356",
+    "hotpotqa_split": "train"
+}

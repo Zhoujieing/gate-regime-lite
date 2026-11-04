@@ -1,0 +1,551 @@
+{
+  "scope": "synthetic_random_small_model_engineering_only",
+  "pretrained_weights_loaded": false,
+  "gpu_forward_calls": 0,
+  "synthetic_cpu_forward_calls": 28,
+  "frozen_dataset_forward_calls": 0,
+  "real_primary_layer_remains": 20,
+  "positive_scientific_effect_required": false,
+  "records": [
+    {
+      "dtype": "torch.float32",
+      "runtime_device": "cpu",
+      "fixture_layer": 0,
+      "mask_count": 4,
+      "decomposition": {
+        "C": {
+          "max_abs_reconstruction_error": 2.9103830456733704e-11,
+          "relative_l2_reconstruction_error": 4.14301446483023e-08,
+          "native_output_max_abs_discrepancy": 5.820766091346741e-11,
+          "basis": "baseline_native_product_and_baseline_gate_up_signs"
+        },
+        "K": {
+          "max_abs_reconstruction_error": 1.1641532182693481e-10,
+          "relative_l2_reconstruction_error": 1.2315115327510284e-07,
+          "native_output_max_abs_discrepancy": 5.820766091346741e-11,
+          "basis": "baseline_native_product_and_baseline_gate_up_signs"
+        }
+      },
+      "modes": {
+        "product": {
+          "effects": {
+            "rescue": -3.9905309677124023e-05,
+            "damage": 4.500150680541992e-05,
+            "bidirectional_effect": 2.5480985641479492e-06,
+            "baseline_C_minus_K": -0.01732718199491501
+          },
+          "diagnostics": [
+            {
+              "mode": "product",
+              "alpha": 1.0,
+              "case_id": "synthetic-fixture",
+              "recipient_condition": "K",
+              "donor_condition": "C",
+              "site": {
+                "layer": 0,
+                "position": 5
+              },
+              "regime": "np",
+              "mask_count": 4,
+              "mask_reference_checksum": "3df29ddab75fe2069d6403facd1a43685e1d023281e1abefd1900d70e1a6114e",
+              "forward_calls": 1,
+              "edit_calls": {
+                "product": 1
+              },
+              "changed_coordinate_counts": {
+                "product": 4
+              },
+              "input_object_preserved": {
+                "product": false
+              },
+              "scope": "fixed_baseline_coordinate_intervention_not_do_rho"
+            },
+            {
+              "mode": "product",
+              "alpha": 1.0,
+              "case_id": "synthetic-fixture",
+              "recipient_condition": "C",
+              "donor_condition": "K",
+              "site": {
+                "layer": 0,
+                "position": 5
+              },
+              "regime": "np",
+              "mask_count": 4,
+              "mask_reference_checksum": "3df29ddab75fe2069d6403facd1a43685e1d023281e1abefd1900d70e1a6114e",
+              "forward_calls": 1,
+              "edit_calls": {
+                "product": 1
+              },
+              "changed_coordinate_counts": {
+                "product": 4
+              },
+              "input_object_preserved": {
+                "product": false
+              },
+              "scope": "fixed_baseline_coordinate_intervention_not_do_rho"
+            }
+          ]
+        },
+        "gate_only": {
+          "effects": {
+            "rescue": 1.8075108528137207e-05,
+            "damage": 2.5324523448944092e-05,
+            "bidirectional_effect": 2.169981598854065e-05,
+            "baseline_C_minus_K": -0.01732718199491501
+          },
+          "diagnostics": [
+            {
+              "mode": "gate_only",
+              "alpha": 1.0,
+              "case_id": "synthetic-fixture",
+              "recipient_condition": "K",
+              "donor_condition": "C",
+              "site": {
+                "layer": 0,
+                "position": 5
+              },
+              "regime": "np",
+              "mask_count": 4,
+              "mask_reference_checksum": "3df29ddab75fe2069d6403facd1a43685e1d023281e1abefd1900d70e1a6114e",
+              "forward_calls": 1,
+              "edit_calls": {
+                "gate": 1
+              },
+              "changed_coordinate_counts": {
+                "gate": 4
+              },
+              "input_object_preserved": {
+                "gate": false
+              },
+              "scope": "fixed_baseline_coordinate_intervention_not_do_rho"
+            },
+            {
+              "mode": "gate_only",
+              "alpha": 1.0,
+              "case_id": "synthetic-fixture",
+              "recipient_condition": "C",
+              "donor_condition": "K",
+              "site": {
+                "layer": 0,
+                "position": 5
+              },
+              "regime": "np",
+              "mask_count": 4,
+              "mask_reference_checksum": "3df29ddab75fe2069d6403facd1a43685e1d023281e1abefd1900d70e1a6114e",
+              "forward_calls": 1,
+              "edit_calls": {
+                "gate": 1
+              },
+              "changed_coordinate_counts": {
+                "gate": 4
+              },
+              "input_object_preserved": {
+                "gate": false
+              },
+              "scope": "fixed_baseline_coordinate_intervention_not_do_rho"
+            }
+          ]
+        },
+        "up_only": {
+          "effects": {
+            "rescue": -3.4928321838378906e-05,
+            "damage": -1.0259449481964111e-05,
+            "bidirectional_effect": -2.259388566017151e-05,
+            "baseline_C_minus_K": -0.01732718199491501
+          },
+          "diagnostics": [
+            {
+              "mode": "up_only",
+              "alpha": 1.0,
+              "case_id": "synthetic-fixture",
+              "recipient_condition": "K",
+              "donor_condition": "C",
+              "site": {
+                "layer": 0,
+                "position": 5
+              },
+              "regime": "np",
+              "mask_count": 4,
+              "mask_reference_checksum": "3df29ddab75fe2069d6403facd1a43685e1d023281e1abefd1900d70e1a6114e",
+              "forward_calls": 1,
+              "edit_calls": {
+                "up": 1
+              },
+              "changed_coordinate_counts": {
+                "up": 4
+              },
+              "input_object_preserved": {
+                "up": false
+              },
+              "scope": "fixed_baseline_coordinate_intervention_not_do_rho"
+            },
+            {
+              "mode": "up_only",
+              "alpha": 1.0,
+              "case_id": "synthetic-fixture",
+              "recipient_condition": "C",
+              "donor_condition": "K",
+              "site": {
+                "layer": 0,
+                "position": 5
+              },
+              "regime": "np",
+              "mask_count": 4,
+              "mask_reference_checksum": "3df29ddab75fe2069d6403facd1a43685e1d023281e1abefd1900d70e1a6114e",
+              "forward_calls": 1,
+              "edit_calls": {
+                "up": 1
+              },
+              "changed_coordinate_counts": {
+                "up": 4
+              },
+              "input_object_preserved": {
+                "up": false
+              },
+              "scope": "fixed_baseline_coordinate_intervention_not_do_rho"
+            }
+          ]
+        },
+        "gate_and_up_joint": {
+          "effects": {
+            "rescue": -3.9905309677124023e-05,
+            "damage": 4.500150680541992e-05,
+            "bidirectional_effect": 2.5480985641479492e-06,
+            "baseline_C_minus_K": -0.01732718199491501
+          },
+          "diagnostics": [
+            {
+              "mode": "gate_and_up_joint",
+              "alpha": 1.0,
+              "case_id": "synthetic-fixture",
+              "recipient_condition": "K",
+              "donor_condition": "C",
+              "site": {
+                "layer": 0,
+                "position": 5
+              },
+              "regime": "np",
+              "mask_count": 4,
+              "mask_reference_checksum": "3df29ddab75fe2069d6403facd1a43685e1d023281e1abefd1900d70e1a6114e",
+              "forward_calls": 1,
+              "edit_calls": {
+                "gate": 1,
+                "up": 1
+              },
+              "changed_coordinate_counts": {
+                "gate": 4,
+                "up": 4
+              },
+              "input_object_preserved": {
+                "gate": false,
+                "up": false
+              },
+              "scope": "fixed_baseline_coordinate_intervention_not_do_rho"
+            },
+            {
+              "mode": "gate_and_up_joint",
+              "alpha": 1.0,
+              "case_id": "synthetic-fixture",
+              "recipient_condition": "C",
+              "donor_condition": "K",
+              "site": {
+                "layer": 0,
+                "position": 5
+              },
+              "regime": "np",
+              "mask_count": 4,
+              "mask_reference_checksum": "3df29ddab75fe2069d6403facd1a43685e1d023281e1abefd1900d70e1a6114e",
+              "forward_calls": 1,
+              "edit_calls": {
+                "gate": 1,
+                "up": 1
+              },
+              "changed_coordinate_counts": {
+                "gate": 4,
+                "up": 4
+              },
+              "input_object_preserved": {
+                "gate": false,
+                "up": false
+              },
+              "scope": "fixed_baseline_coordinate_intervention_not_do_rho"
+            }
+          ]
+        }
+      },
+      "zero_dose_exact": true,
+      "joint_equals_product_exact": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "runtime_device": "cpu",
+      "fixture_layer": 0,
+      "mask_count": 4,
+      "decomposition": {
+        "C": {
+          "max_abs_reconstruction_error": 5.820766091346741e-11,
+          "relative_l2_reconstruction_error": 5.706221628543062e-08,
+          "native_output_max_abs_discrepancy": 8.365313988178968e-07,
+          "basis": "baseline_native_product_and_baseline_gate_up_signs"
+        },
+        "K": {
+          "max_abs_reconstruction_error": 2.9103830456733704e-11,
+          "relative_l2_reconstruction_error": 4.63143869922078e-08,
+          "native_output_max_abs_discrepancy": 1.6395351849496365e-06,
+          "basis": "baseline_native_product_and_baseline_gate_up_signs"
+        }
+      },
+      "modes": {
+        "product": {
+          "effects": {
+            "rescue": 0.00030517578125,
+            "damage": 0.00052642822265625,
+            "bidirectional_effect": 0.000415802001953125,
+            "baseline_C_minus_K": -0.01679229736328125
+          },
+          "diagnostics": [
+            {
+              "mode": "product",
+              "alpha": 1.0,
+              "case_id": "synthetic-fixture",
+              "recipient_condition": "K",
+              "donor_condition": "C",
+              "site": {
+                "layer": 0,
+                "position": 5
+              },
+              "regime": "np",
+              "mask_count": 4,
+              "mask_reference_checksum": "996966004fb1c8ece8093a624456cf10b9d550ba09f1efd90827d4cc2bf97fff",
+              "forward_calls": 1,
+              "edit_calls": {
+                "product": 1
+              },
+              "changed_coordinate_counts": {
+                "product": 4
+              },
+              "input_object_preserved": {
+                "product": false
+              },
+              "scope": "fixed_baseline_coordinate_intervention_not_do_rho"
+            },
+            {
+              "mode": "product",
+              "alpha": 1.0,
+              "case_id": "synthetic-fixture",
+              "recipient_condition": "C",
+              "donor_condition": "K",
+              "site": {
+                "layer": 0,
+                "position": 5
+              },
+              "regime": "np",
+              "mask_count": 4,
+              "mask_reference_checksum": "996966004fb1c8ece8093a624456cf10b9d550ba09f1efd90827d4cc2bf97fff",
+              "forward_calls": 1,
+              "edit_calls": {
+                "product": 1
+              },
+              "changed_coordinate_counts": {
+                "product": 4
+              },
+              "input_object_preserved": {
+                "product": false
+              },
+              "scope": "fixed_baseline_coordinate_intervention_not_do_rho"
+            }
+          ]
+        },
+        "gate_only": {
+          "effects": {
+            "rescue": 0.000213623046875,
+            "damage": 6.103515625e-05,
+            "bidirectional_effect": 0.0001373291015625,
+            "baseline_C_minus_K": -0.01679229736328125
+          },
+          "diagnostics": [
+            {
+              "mode": "gate_only",
+              "alpha": 1.0,
+              "case_id": "synthetic-fixture",
+              "recipient_condition": "K",
+              "donor_condition": "C",
+              "site": {
+                "layer": 0,
+                "position": 5
+              },
+              "regime": "np",
+              "mask_count": 4,
+              "mask_reference_checksum": "996966004fb1c8ece8093a624456cf10b9d550ba09f1efd90827d4cc2bf97fff",
+              "forward_calls": 1,
+              "edit_calls": {
+                "gate": 1
+              },
+              "changed_coordinate_counts": {
+                "gate": 4
+              },
+              "input_object_preserved": {
+                "gate": false
+              },
+              "scope": "fixed_baseline_coordinate_intervention_not_do_rho"
+            },
+            {
+              "mode": "gate_only",
+              "alpha": 1.0,
+              "case_id": "synthetic-fixture",
+              "recipient_condition": "C",
+              "donor_condition": "K",
+              "site": {
+                "layer": 0,
+                "position": 5
+              },
+              "regime": "np",
+              "mask_count": 4,
+              "mask_reference_checksum": "996966004fb1c8ece8093a624456cf10b9d550ba09f1efd90827d4cc2bf97fff",
+              "forward_calls": 1,
+              "edit_calls": {
+                "gate": 1
+              },
+              "changed_coordinate_counts": {
+                "gate": 4
+              },
+              "input_object_preserved": {
+                "gate": false
+              },
+              "scope": "fixed_baseline_coordinate_intervention_not_do_rho"
+            }
+          ]
+        },
+        "up_only": {
+          "effects": {
+            "rescue": -0.0003662109375,
+            "damage": 0.00028228759765625,
+            "bidirectional_effect": -4.1961669921875e-05,
+            "baseline_C_minus_K": -0.01679229736328125
+          },
+          "diagnostics": [
+            {
+              "mode": "up_only",
+              "alpha": 1.0,
+              "case_id": "synthetic-fixture",
+              "recipient_condition": "K",
+              "donor_condition": "C",
+              "site": {
+                "layer": 0,
+                "position": 5
+              },
+              "regime": "np",
+              "mask_count": 4,
+              "mask_reference_checksum": "996966004fb1c8ece8093a624456cf10b9d550ba09f1efd90827d4cc2bf97fff",
+              "forward_calls": 1,
+              "edit_calls": {
+                "up": 1
+              },
+              "changed_coordinate_counts": {
+                "up": 4
+              },
+              "input_object_preserved": {
+                "up": false
+              },
+              "scope": "fixed_baseline_coordinate_intervention_not_do_rho"
+            },
+            {
+              "mode": "up_only",
+              "alpha": 1.0,
+              "case_id": "synthetic-fixture",
+              "recipient_condition": "C",
+              "donor_condition": "K",
+              "site": {
+                "layer": 0,
+                "position": 5
+              },
+              "regime": "np",
+              "mask_count": 4,
+              "mask_reference_checksum": "996966004fb1c8ece8093a624456cf10b9d550ba09f1efd90827d4cc2bf97fff",
+              "forward_calls": 1,
+              "edit_calls": {
+                "up": 1
+              },
+              "changed_coordinate_counts": {
+                "up": 4
+              },
+              "input_object_preserved": {
+                "up": false
+              },
+              "scope": "fixed_baseline_coordinate_intervention_not_do_rho"
+            }
+          ]
+        },
+        "gate_and_up_joint": {
+          "effects": {
+            "rescue": 0.00030517578125,
+            "damage": 0.00052642822265625,
+            "bidirectional_effect": 0.000415802001953125,
+            "baseline_C_minus_K": -0.01679229736328125
+          },
+          "diagnostics": [
+            {
+              "mode": "gate_and_up_joint",
+              "alpha": 1.0,
+              "case_id": "synthetic-fixture",
+              "recipient_condition": "K",
+              "donor_condition": "C",
+              "site": {
+                "layer": 0,
+                "position": 5
+              },
+              "regime": "np",
+              "mask_count": 4,
+              "mask_reference_checksum": "996966004fb1c8ece8093a624456cf10b9d550ba09f1efd90827d4cc2bf97fff",
+              "forward_calls": 1,
+              "edit_calls": {
+                "gate": 1,
+                "up": 1
+              },
+              "changed_coordinate_counts": {
+                "gate": 4,
+                "up": 4
+              },
+              "input_object_preserved": {
+                "gate": false,
+                "up": false
+              },
+              "scope": "fixed_baseline_coordinate_intervention_not_do_rho"
+            },
+            {
+              "mode": "gate_and_up_joint",
+              "alpha": 1.0,
+              "case_id": "synthetic-fixture",
+              "recipient_condition": "C",
+              "donor_condition": "K",
+              "site": {
+                "layer": 0,
+                "position": 5
+              },
+              "regime": "np",
+              "mask_count": 4,
+              "mask_reference_checksum": "996966004fb1c8ece8093a624456cf10b9d550ba09f1efd90827d4cc2bf97fff",
+              "forward_calls": 1,
+              "edit_calls": {
+                "gate": 1,
+                "up": 1
+              },
+              "changed_coordinate_counts": {
+                "gate": 4,
+                "up": 4
+              },
+              "input_object_preserved": {
+                "gate": false,
+                "up": false
+              },
+              "scope": "fixed_baseline_coordinate_intervention_not_do_rho"
+            }
+          ]
+        }
+      },
+      "zero_dose_exact": true,
+      "joint_equals_product_exact": true
+    }
+  ]
+}

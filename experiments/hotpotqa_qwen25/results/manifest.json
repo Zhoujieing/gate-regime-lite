@@ -1,0 +1,14 @@
+{
+  "identity": "hotpotqa",
+  "command": [
+    "scripts/s_hotpotqa_regime.py",
+    "--config",
+    "configs/qwen25_7b.json",
+    "--n-pairs",
+    "0",
+    "--workdir",
+    "experiments/hotpotqa_qwen25"
+  ],
+  "python": "3.10.21",
+  "created_utc": "2026-11-03T12:59:48.950011+00:00"
+}

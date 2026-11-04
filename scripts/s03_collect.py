@@ -36,6 +36,7 @@ from grm.hooks import RegimeCapture
 from grm.model_io import load_model, model_device
 from grm.pairs import answer_logit_slice, build_pair_sequences, post_answer_slice
 from grm.utils import gpu_info, package_versions, save_json, set_seed, setup_logging
+from grm.run_store import RunStore, file_hash, source_hashes
 
 
 def _atomic_save_npz(path: Path, arrays: Dict[str, np.ndarray]) -> None:
@@ -123,6 +124,12 @@ def main() -> None:
         raise RuntimeError("no pairs to collect")
 
     manifest_path = root / "data" / "processed" / "manifest.parquet"
+    protocol_dir = root / "data" / "capture_v2"
+    if manifest_path.exists() and not (protocol_dir / "manifest.json").exists():
+        raise ValueError("Legacy activation manifest: do not append v2 capture to it. Build pairs in a new --workdir.")
+    protocol = RunStore(protocol_dir, {"capture": "actual_gate_up_down_input_v2", "cfg": cfg,
+        "pairs_sha256": file_hash(root / "data" / "processed" / "pairs.parquet"),
+        "sources": source_hashes(PROJECT_ROOT)})
     shards_dir = root / "data" / "shards"
     shards_dir.mkdir(parents=True, exist_ok=True)
 
@@ -246,7 +253,8 @@ def main() -> None:
     save_json(meta, root / "results" / "run_meta.json")
 
     logger.info("collection done: %d pairs this run, %d in manifest", len(rows), meta["n_pairs_in_manifest"])
-    print("\nCOLLECT PASSED")
+    protocol.status("complete_with_errors" if skipped else "complete", collected=len(rows), skipped=len(skipped))
+    print("\nCOLLECT INCOMPLETE" if skipped else "\nCOLLECT PASSED")
     print(f"pairs this run: {len(rows)}")
     print(f"pairs in manifest: {meta['n_pairs_in_manifest']}")
     print(f"sequences: {meta['n_sequences']}")
@@ -260,6 +268,8 @@ def main() -> None:
         with np.load(path) as z:
             assert "agg_values_correct" in z and "agg_values_hallucinated" in z
             assert z["agg_values_correct"].shape == z["agg_values_hallucinated"].shape
+    if skipped:
+        raise RuntimeError("collection has skipped pairs; see run_meta.json")
 
 
 if __name__ == "__main__":

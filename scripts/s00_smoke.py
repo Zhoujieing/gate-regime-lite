@@ -163,7 +163,7 @@ def main() -> None:
     assert report["prompt_prefix_maxdiff"] < 1e-2, "prompt activations differ across pair"
     assert match_rate >= 0.99, f"teacher-forcing alignment failed: match_rate={match_rate:.3f}"
 
-    save_json(report, PROJECT_ROOT / "results" / "smoke.json")
+    save_json(report, PROJECT_ROOT / "results" / "engineering_v2" / "smoke.json")
     logger.info("smoke report: %s", json.dumps(report, ensure_ascii=False, indent=2))
     print("\nSMOKE PASSED")
 

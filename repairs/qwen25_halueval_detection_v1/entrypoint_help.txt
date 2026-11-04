@@ -1,0 +1,32 @@
+usage: s18_regime_monitor.py [-h] [--config CONFIG] [--workdir WORKDIR]
+                             [--subtask {qa,dialogue,summarization}]
+                             [--n-pairs N_PAIRS] [--max-new MAX_NEW]
+                             [--seed SEED] [--gpu-id GPU_ID]
+                             [--device {cpu,cuda}] [--layers LAYERS]
+                             [--head-k HEAD_K] [--window WINDOW]
+                             [--np-loop-thresh NP_LOOP_THRESH]
+                             [--warning-threshold WARNING_THRESHOLD]
+                             [--rounds ROUNDS] [--analyze-only]
+                             [--onsets ONSETS]
+
+monitor: measurement_v2; new outputs never overwrite legacy results
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG
+  --workdir WORKDIR
+  --subtask {qa,dialogue,summarization}
+  --n-pairs N_PAIRS
+  --max-new MAX_NEW, --max-new-tokens MAX_NEW
+  --seed SEED
+  --gpu-id GPU_ID
+  --device {cpu,cuda}
+  --layers LAYERS       comma separated, otherwise config layer_ids
+  --head-k HEAD_K
+  --window WINDOW
+  --np-loop-thresh NP_LOOP_THRESH
+  --warning-threshold WARNING_THRESHOLD, --threshold WARNING_THRESHOLD
+  --rounds ROUNDS
+  --analyze-only        use this run's validated checkpoints; never load model
+  --onsets ONSETS       independent JSONL: pair_id, answer_type, onset_token
+                        (0-based answer token)

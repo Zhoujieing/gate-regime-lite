@@ -1,0 +1,9 @@
+{
+  "data_collection_complete": true,
+  "n_cases": 32,
+  "full_forward_calls": 1452,
+  "advance_passed": false,
+  "confirmation_forward_calls": 0,
+  "exit_code": 2,
+  "reason": "completed_development_but_failed_frozen_advance_gate"
+}

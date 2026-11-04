@@ -1,0 +1,94 @@
+{
+  "protocol_id": "partition_path_pilot_v1",
+  "status": "proposed_not_executed",
+  "purpose": "diagnose_path_localization_and_readout_precision_after_failed_development",
+  "scope": "exploratory_reuse_of_development_not_confirmation",
+  "base_development_run": "partition_development_v1",
+  "selected_case_ids": [
+    "development-000",
+    "development-001",
+    "development-009",
+    "development-008",
+    "development-016",
+    "development-017",
+    "development-025",
+    "development-024"
+  ],
+  "selection_rule": "minimum case_id within each template_id x target_fact_position first/last; metadata only; all outcomes already previously seen",
+  "new_holdout_or_confirmation_access": false,
+  "dtype": "bfloat16",
+  "attention_implementation": "eager",
+  "tf32": false,
+  "activation_and_weight_precision_unchanged": true,
+  "readouts": [
+    "original_native_lm_head_gold_minus_foil",
+    "FP32_linear_arithmetic_on_same_native_final_norm_hidden_and_same_native_two_candidate_weight_rows"
+  ],
+  "FP32_readout_is_not_full_model_FP32": true,
+  "phase_A": {
+    "n_cases": 8,
+    "forwards_per_case": 12,
+    "total_forwards": 96,
+    "conditions": [
+      "baseline_C_K",
+      "alpha_zero_final_block_last_position_residual_both_directions",
+      "full_final_block_last_position_residual_swap_both_directions",
+      "full_L20_all_positions_residual_swap_both_directions",
+      "original_L20_full_MLP_branch_last_position_swap_both_directions",
+      "final_block_changed_city_positions_joint_residual_swap_both_directions"
+    ],
+    "required_native_checks": {
+      "baseline_scores_equal_recorded_development": "exact",
+      "alpha_zero_logits_equal_recipient": "exact",
+      "final_block_last_position_logits_equal_donor_at_readout": "exact",
+      "L20_full_sequence_logits_equal_donor_at_readout": "exact",
+      "final_block_earlier_positions_logits_equal_recipient_at_readout": "exact"
+    },
+    "stop_on_failed_control": true,
+    "automatic_advance": false
+  },
+  "phase_B": {
+    "status": "conditional_separate_stage_not_automatic",
+    "n_cases": 8,
+    "layers": [
+      8,
+      16,
+      20,
+      24,
+      28,
+      35
+    ],
+    "position_groups": [
+      "last_shared_prefill_token",
+      "question_subject_last_token",
+      "three_changed_distractor_city_tokens_joint"
+    ],
+    "component": "complete_decoder_block_residual_output",
+    "baseline_forwards": 16,
+    "intervention_forwards": 288,
+    "total_forwards": 304,
+    "last_layer_earlier_position_groups_are_structural_null_controls": true,
+    "never_select_new_primary_candidate_or_use_confirmation": true
+  },
+  "phase_C": {
+    "status": "conditional_separate_stage_not_automatic",
+    "n_cases": 8,
+    "layer": 20,
+    "position_groups": [
+      "last_shared_prefill_token",
+      "question_subject_last_token",
+      "three_changed_distractor_city_tokens_joint"
+    ],
+    "components": [
+      "attention_branch_output_after_o_proj_before_residual_add",
+      "complete_MLP_branch_output_before_residual_add"
+    ],
+    "baseline_forwards": 16,
+    "intervention_forwards": 96,
+    "total_forwards": 112
+  },
+  "total_all_three_phases_maximum": 512,
+  "primary_old_gates_unchanged": true,
+  "no_natural_hallucination_or_novelty_claim": true,
+  "interpretation": "Path controls test engineering sensitivity. Localization is exploratory. Any changed layer/position/readout requires a new hypothesis and independent outcome-blind development before confirmation."
+}

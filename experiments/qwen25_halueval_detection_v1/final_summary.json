@@ -1,0 +1,131 @@
+{
+  "status": "complete",
+  "fixed_full_n_pairs": 10000,
+  "n_sequences": 20000,
+  "layer": 20,
+  "seed": 1701,
+  "stages": {
+    "smoke": {
+      "exit_code": 0,
+      "elapsed_seconds": 39
+    },
+    "pilot": {
+      "exit_code": 0,
+      "elapsed_seconds": 172
+    },
+    "full": {
+      "exit_code": 0,
+      "elapsed_seconds": 1441
+    }
+  },
+  "real_forward_calls_by_stage": {
+    "smoke": 40,
+    "pilot": 2000,
+    "full": 20000
+  },
+  "real_forward_calls_total": 22040,
+  "regime_classification_signal_supported_on_benchmark": true,
+  "incremental_value_over_frozen_baseline_supported": false,
+  "detection_innovation_confirmed_independently": false,
+  "locked_independent_test": false,
+  "causal_explanation_established": false,
+  "hallucination_mitigation_established": false,
+  "regime": {
+    "pooled_oof_auroc": 0.94009644,
+    "bootstrap_ci95": [
+      0.93693842575,
+      0.94330815325
+    ],
+    "bootstrap_auroc_std_ddof1": 0.0016198656498310612,
+    "fold_aurocs": [
+      0.94286625,
+      0.939006,
+      0.94032975,
+      0.93268525,
+      0.94558525
+    ],
+    "fold_auroc_mean": 0.9400945,
+    "fold_auroc_std_ddof1": 0.004846857074434943,
+    "within_pair_concordance": 0.9519,
+    "within_pair_ties": 0
+  },
+  "baseline": {
+    "pooled_oof_auroc": 0.990826145,
+    "bootstrap_ci95": [
+      0.989569714,
+      0.9920911729999999
+    ],
+    "bootstrap_auroc_std_ddof1": 0.0006484851266094366,
+    "fold_aurocs": [
+      0.99167925,
+      0.991081,
+      0.98926475,
+      0.9882612500000001,
+      0.9938750000000001
+    ],
+    "fold_auroc_mean": 0.9908322500000001,
+    "fold_auroc_std_ddof1": 0.0021854467721154785,
+    "within_pair_concordance": 0.9938,
+    "within_pair_ties": 0
+  },
+  "baseline_plus_regime": {
+    "pooled_oof_auroc": 0.9909014500000001,
+    "bootstrap_ci95": [
+      0.989617711625,
+      0.9922069571250001
+    ],
+    "bootstrap_auroc_std_ddof1": 0.0006518565185582492,
+    "fold_aurocs": [
+      0.99169975,
+      0.99138775,
+      0.9892137499999999,
+      0.9883619999999999,
+      0.99388025
+    ],
+    "fold_auroc_mean": 0.9909087,
+    "fold_auroc_std_ddof1": 0.0021819655588483314,
+    "within_pair_concordance": 0.9933,
+    "within_pair_ties": 0
+  },
+  "primary_delta": {
+    "point": 7.5305000000081e-05,
+    "ci95": [
+      -0.00017122725000002782,
+      0.0003341439999999636
+    ],
+    "bootstrap_std_ddof1": 0.00013070346612457757
+  },
+  "length_diagnostics": {
+    "exact_length_pairs": 198,
+    "near_length_pairs_abs_diff_le1": 489,
+    "mean_correct_length": 4.0058,
+    "mean_hallucinated_length": 15.9226,
+    "correct_shorter_than_hallucinated_pairs": 9561
+  },
+  "length_exact_secondary": {
+    "n_pairs": 198,
+    "regime_auroc": 0.770610141822263,
+    "regime_ci95": [
+      0.730373813896541,
+      0.8119126874808694
+    ],
+    "baseline_auroc": 0.9235282114069993,
+    "delta": 0.0010458116518722,
+    "delta_ci95": [
+      -0.0047450515253546,
+      0.0069387052341598
+    ],
+    "scope": "automatic_development_length_matched_subset_not_independent_confirmation"
+  },
+  "missingness_diagnostics": {
+    "np_self_loop_missing_counts": {
+      "correct": 6116,
+      "halluc": 1009
+    },
+    "np_self_loop_observedness_raw_auroc": 0.75535,
+    "interpretation": "descriptive posthoc diagnostic; missingness and answer length can predict benchmark labels; not a selected detector"
+  },
+  "full_weight_sha256_recorded": true,
+  "protocol_unchanged": true,
+  "scope": "offline teacher-forced answer-level HaluEval labels; grouped OOF; same model and benchmark only"
+}

@@ -1,0 +1,69 @@
+{
+  "seed": 0,
+  "bootstrap_rounds": 200,
+  "folds": 5,
+  "split": "StratifiedGroupKFold_by_pair_id",
+  "feature_groups": {
+    "length": [
+      "n_tokens"
+    ],
+    "regime": [
+      "rho_pp",
+      "rho_pn",
+      "rho_np",
+      "rho_nn",
+      "np_self_loop"
+    ],
+    "activation": [
+      "abs_mass"
+    ],
+    "logit": [
+      "logprob_mean",
+      "logprob_sum",
+      "entropy_mean",
+      "top1_prob_mean",
+      "logit_gap_mean"
+    ],
+    "baseline": [
+      "n_tokens",
+      "logprob_mean",
+      "logprob_sum",
+      "entropy_mean",
+      "top1_prob_mean",
+      "logit_gap_mean",
+      "abs_mass"
+    ],
+    "full": [
+      "n_tokens",
+      "logprob_mean",
+      "logprob_sum",
+      "entropy_mean",
+      "top1_prob_mean",
+      "logit_gap_mean",
+      "abs_mass",
+      "rho_pp",
+      "rho_pn",
+      "rho_np",
+      "rho_nn",
+      "np_self_loop"
+    ],
+    "baseline+regime": [
+      "n_tokens",
+      "logprob_mean",
+      "logprob_sum",
+      "entropy_mean",
+      "top1_prob_mean",
+      "logit_gap_mean",
+      "abs_mass",
+      "rho_pp",
+      "rho_pn",
+      "rho_np",
+      "rho_nn",
+      "np_self_loop"
+    ]
+  },
+  "input_rows": 22196,
+  "complete_pair_rows": 22196,
+  "legacy": false,
+  "interpretation": "development associations only; no causal, onset or online claims"
+}

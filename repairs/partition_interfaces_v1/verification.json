@@ -1,0 +1,39 @@
+{
+  "stage": "plan_item_3_interfaces_and_cpu_engineering_only",
+  "status": "complete",
+  "interfaces": [
+    "baseline_partition_output_decomposition",
+    "fixed_K_mask_bidirectional_product_swap",
+    "gate_only",
+    "up_only",
+    "gate_and_up_joint"
+  ],
+  "new_interface_tests_passed": 24,
+  "all_unittest_tests_passed": 58,
+  "legacy_core_tests_passed": 5,
+  "total_tests_passed": 63,
+  "new_syntax_files_passed": 4,
+  "frozen_protocol_unchanged": true,
+  "frozen_data_files_unchanged": true,
+  "frozen_protocol_sha256": "3eb4a269e1522afa60b71b050e5c63b19fcae2481fbc96adc438cdd88b8fce6b",
+  "frozen_data_manifest_sha256": "4494f1eaa0a6c44fc4dc6ad4f148d564a0292d0ec718deedf9ccab51acc67644",
+  "source_sha256": {
+    "src/grm/partition_patch.py": "0271efac464a4bc0a2ebd2f0a81585a2dd69c792c205e416ab6f660e20c3d7af",
+    "src/grm/partition_cpu.py": "1ae451694b55348426d94ba6a95a67bb3db9bc84c533f0f806b7e2f75dcdcf42",
+    "scripts/s27_check_partition_patch.py": "ebe9373c554bbeaf508618a5fed3c7e6eef662fcb53bf2ec4c5204f8a286fe86",
+    "tests/test_partition_patch.py": "dbb4161efa7ef399c1bce69e7f446160ccc6c833164f34d7a1b8963b55382235"
+  },
+  "logs_sha256": {
+    "repairs/partition_interfaces_v1/unit_tests.log": "d4b7587533a8f9a1a961dcbc0532e04d324dfff640cfe56478d82578e3b40aca",
+    "repairs/partition_interfaces_v1/core_tests.log": "c79043621df625bcbbd04b4e093c7a7087788cd600c951db31f62d79a2222227"
+  },
+  "preflight_report": "experiments/partition_interfaces_cpu_v1/results/preflight.json",
+  "preflight_source_fingerprints_match": true,
+  "preflight_synthetic_cpu_forward_calls": 28,
+  "pretrained_weights_loaded": false,
+  "real_model_forward_calls": 0,
+  "frozen_dataset_forward_calls": 0,
+  "gpu_forward_calls": 0,
+  "random_matched_controls_implemented": false,
+  "real_model_validation_started": false
+}

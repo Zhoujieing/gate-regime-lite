@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "heartbeat_utc": "2026-11-02T12:36:18.778044+00:00",
+  "through": "phase_A",
+  "full_forward_calls": 96,
+  "phase_B_forward_calls": 0,
+  "phase_C_forward_calls": 0,
+  "confirmation_forward_calls": 0
+}

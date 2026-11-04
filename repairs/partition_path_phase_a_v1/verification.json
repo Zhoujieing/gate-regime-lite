@@ -1,0 +1,16 @@
+{
+  "status": "passed_before_real_forward",
+  "unit_tests": 80,
+  "core_tests": 5,
+  "old_sources_and_frozen_data_unchanged": true,
+  "allowed_stage": "phase_A_only",
+  "budget": 96,
+  "new_artifacts_sha256": {
+    "src/grm/path_pilot.py": "32dd3afa47dd06d2b8c83d5ab85e86c74a0432607b23413879355438d43a52f2",
+    "src/grm/path_pilot_run.py": "f86ca81e6a8057357ca0f33f96bffe8f9a4281ad98ee2ccbecf9d54c595dd864",
+    "scripts/s31_run_path_phase_a.py": "1675353a49fc7d132ab39d7501655a2d1e891accc61e5623bb3ff7b25966a209",
+    "scripts/launch_path_phase_a_v1.sh": "cca254afc4f3d3416a7d6062a0fcc6a61e9f29111d080ff6000b14815e1dad9f",
+    "scripts/path_phase_a_worker_v1.sh": "b573b70579939a4c2563b0a14e15820f5190a1e0d1bbd396df6622ab1bca5219",
+    "protocols/partition_path_phase_a_v1.json": "d7dd133339b1da834b8cef669232d453d78adb5ec99880470ab05681f64410c4"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "identity": {
+    "protocol": "cache_audit_v2",
+    "task": "summarization",
+    "input_sha256": "8f1683bfa38c42b2d7cb8ae40b34d975045cf5ce4cb23f8102325a045ee546b3"
+  },
+  "command": [
+    "-"
+  ],
+  "python": "3.10.21",
+  "created_utc": "2026-11-02T17:54:48.871778+00:00"
+}

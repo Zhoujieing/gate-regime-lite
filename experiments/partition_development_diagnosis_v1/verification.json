@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "real_model_forward_calls_this_turn": 0,
+  "GPU_forward_calls_this_turn": 0,
+  "original_protocol_sources_and_inputs_unchanged": true,
+  "original_advance_passed": false,
+  "proposal_executed": false,
+  "proposal_budget_verified": true,
+  "CPU_controls_latest_forward_calls": 20,
+  "CPU_controls_total_this_turn": 32,
+  "artifacts_sha256": {
+    "experiments/partition_development_diagnosis_v1/RESULTS.md": "9c5747f9592cb795b04225eefa7b19c923179de36dd5c9df7200787e928289f3",
+    "experiments/partition_development_diagnosis_v1/diagnostics.json": "21d78f273fa3dac659866fb3ff23e9d604eff0ec2064fb46c16d7591089aa99d",
+    "experiments/partition_development_diagnosis_v1/cpu_controls.json": "6d88e0ad83c76d17d1af4a57b0fd8ef781cdcffcaf8c4aa8c4326066b0482f5a",
+    "protocols/partition_path_pilot_v1.proposed.json": "0f8f973b058987692f8bb281be43d52e4ddc08bb0521e6c368206b781d1fb5bc"
+  }
+}

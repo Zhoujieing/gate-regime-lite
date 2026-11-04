@@ -39,14 +39,19 @@ Thumbs.db
 *.parquet
 *.csv
 *.jsonl
-!experiments/*/results/*.csv
 !results/*.csv
+!data/partition_causal_v1/*.jsonl
 
 # Model files
 *.bin
 *.safetensors
 *.ckpt
 models/
+
+# Experiment tensors & bulk per-sample records (large, regenerable)
+*.pt
+experiments/*/results/tensors/
+experiments/*/results/**/records.json
 
 # Logs
 *.log
@@ -58,6 +63,7 @@ tmp/
 # Experiments raw data (large)
 experiments/*/raw*
 experiments/*/data/
+experiments/*/results/checkpoints/
 
 # Results figures (can be regenerated)
 experiments/*/results/fig/

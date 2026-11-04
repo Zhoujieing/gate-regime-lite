@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "n_pairs": 10000,
+  "total_unique_forward_calls": 20000,
+  "new_forward_calls": 20000,
+  "full_LM_calls": 4,
+  "backbone_only_calls": 19996,
+  "features_sha256": "b66c84573588b4450dc6ad547cb8c45b745982432297da0251264bddae8b02f0"
+}

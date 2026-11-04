@@ -1,0 +1,202 @@
+{
+  "stage": "plan_items_1_and_2_only",
+  "protocol_sha256": "3eb4a269e1522afa60b71b050e5c63b19fcae2481fbc96adc438cdd88b8fce6b",
+  "manifest_sha256": "4494f1eaa0a6c44fc4dc6ad4f148d564a0292d0ec718deedf9ccab51acc67644",
+  "source_sha256": {
+    "src/grm/partition_data.py": "2bf67724b9c859ce47f5a6f5e0f09057c0f277fc8f9aa94b4b8a1fa6a91e860c",
+    "scripts/s26_build_partition_data.py": "d1ce0f92e61f9f412f214401af033217c3f2f26a76269fce2469caf65d5dffaa",
+    "tests/test_partition_data.py": "e901a56d723200556ff0c5ab83eae6910bfef0da7bcc09efd4aee93cc46e5f80"
+  },
+  "tokenizer_tests_passed": 10,
+  "syntax_files_passed": 3,
+  "dataset_hashes_verified": true,
+  "primary_position_alignment_verified": true,
+  "three_distractor_token_changes_per_pair": true,
+  "base_split_entity_overlap": 0,
+  "train_confirmation_template_overlap": 0,
+  "unique_base_entity_names": 840,
+  "n_base_cases": 168,
+  "n_parent_linked_probes": 16,
+  "n_context_inputs": 368,
+  "min_input_tokens": 92,
+  "max_input_tokens": 101,
+  "splits": {
+    "engineering": {
+      "n_cases": 8,
+      "min_input_tokens": 94,
+      "max_input_tokens": 97,
+      "templates": {
+        "dev_0": 8
+      },
+      "gold_city_counts": {
+        "Lima": 1,
+        "Rome": 1,
+        "Paris": 1,
+        "London": 1,
+        "Berlin": 1,
+        "Oslo": 1,
+        "Tokyo": 1,
+        "Dublin": 1
+      },
+      "foil_city_counts": {
+        "Rome": 1,
+        "Paris": 1,
+        "London": 1,
+        "Berlin": 1,
+        "Oslo": 1,
+        "Tokyo": 1,
+        "Dublin": 1,
+        "Lima": 1
+      },
+      "target_fact_positions": {
+        "first": 4,
+        "last": 4
+      }
+    },
+    "development": {
+      "n_cases": 32,
+      "min_input_tokens": 92,
+      "max_input_tokens": 98,
+      "templates": {
+        "dev_0": 8,
+        "dev_1": 8,
+        "dev_2": 8,
+        "dev_3": 8
+      },
+      "gold_city_counts": {
+        "Lima": 4,
+        "Rome": 4,
+        "Paris": 4,
+        "London": 4,
+        "Berlin": 4,
+        "Oslo": 4,
+        "Tokyo": 4,
+        "Dublin": 4
+      },
+      "foil_city_counts": {
+        "Rome": 4,
+        "Paris": 4,
+        "London": 4,
+        "Berlin": 4,
+        "Oslo": 4,
+        "Tokyo": 4,
+        "Dublin": 4,
+        "Lima": 4
+      },
+      "target_fact_positions": {
+        "first": 16,
+        "last": 16
+      }
+    },
+    "confirmation": {
+      "n_cases": 64,
+      "min_input_tokens": 94,
+      "max_input_tokens": 100,
+      "templates": {
+        "heldout_0": 16,
+        "heldout_1": 16,
+        "heldout_2": 16,
+        "heldout_3": 16
+      },
+      "gold_city_counts": {
+        "Lima": 8,
+        "Rome": 8,
+        "Paris": 8,
+        "London": 8,
+        "Berlin": 8,
+        "Oslo": 8,
+        "Tokyo": 8,
+        "Dublin": 8
+      },
+      "foil_city_counts": {
+        "Rome": 8,
+        "Paris": 8,
+        "London": 8,
+        "Berlin": 8,
+        "Oslo": 8,
+        "Tokyo": 8,
+        "Dublin": 8,
+        "Lima": 8
+      },
+      "target_fact_positions": {
+        "first": 32,
+        "last": 32
+      }
+    },
+    "confirmation_reserve": {
+      "n_cases": 64,
+      "min_input_tokens": 93,
+      "max_input_tokens": 101,
+      "templates": {
+        "heldout_0": 16,
+        "heldout_1": 16,
+        "heldout_2": 16,
+        "heldout_3": 16
+      },
+      "gold_city_counts": {
+        "Lima": 8,
+        "Rome": 8,
+        "Paris": 8,
+        "London": 8,
+        "Berlin": 8,
+        "Oslo": 8,
+        "Tokyo": 8,
+        "Dublin": 8
+      },
+      "foil_city_counts": {
+        "Rome": 8,
+        "Paris": 8,
+        "London": 8,
+        "Berlin": 8,
+        "Oslo": 8,
+        "Tokyo": 8,
+        "Dublin": 8,
+        "Lima": 8
+      },
+      "target_fact_positions": {
+        "first": 32,
+        "last": 32
+      }
+    },
+    "unrelated": {
+      "n_cases": 16,
+      "min_input_tokens": 93,
+      "max_input_tokens": 97,
+      "templates": {
+        "dev_0": 4,
+        "dev_1": 4,
+        "dev_2": 4,
+        "dev_3": 4
+      },
+      "gold_city_counts": {
+        "London": 2,
+        "Oslo": 2,
+        "Dublin": 2,
+        "Rome": 2,
+        "Berlin": 2,
+        "Tokyo": 2,
+        "Lima": 2,
+        "Paris": 2
+      },
+      "foil_city_counts": {
+        "Rome": 2,
+        "London": 2,
+        "Oslo": 2,
+        "Dublin": 2,
+        "Paris": 2,
+        "Berlin": 2,
+        "Tokyo": 2,
+        "Lima": 2
+      },
+      "target_fact_positions": {
+        "last": 8,
+        "first": 8
+      }
+    }
+  },
+  "model_weights_loaded": false,
+  "model_forward_calls": 0,
+  "gpu_experiments_started": false,
+  "behavioral_manipulation_validated": false,
+  "partition_patch_implementation_started": false
+}

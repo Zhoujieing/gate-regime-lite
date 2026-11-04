@@ -1,0 +1,6 @@
+{
+  "stage": "phase_A",
+  "case_id": "development-024",
+  "operation": "structural_null_K_to_C",
+  "forward_calls": 96
+}

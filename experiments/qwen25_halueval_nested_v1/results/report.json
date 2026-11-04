@@ -1,0 +1,99 @@
+{
+  "models": {
+    "baseline": {
+      "point": 0.9927550200000002,
+      "ci95": [
+        0.9916043168750001,
+        0.9938252855
+      ],
+      "bootstrap_std_ddof1": 0.0005823615456637146,
+      "fold_aurocs": [
+        0.9942329999999998,
+        0.99368875,
+        0.9910874999999999,
+        0.9905569999999999,
+        0.994339
+      ],
+      "fold_mean": 0.9927810499999999,
+      "fold_std_ddof1": 0.001814786233968076
+    },
+    "selected_augmented": {
+      "point": 0.9936776800000001,
+      "ci95": [
+        0.992652276375,
+        0.994675519375
+      ],
+      "bootstrap_std_ddof1": 0.0005284819054861961,
+      "fold_aurocs": [
+        0.99532575,
+        0.99398575,
+        0.9927605,
+        0.9915470000000001,
+        0.99491775
+      ],
+      "fold_mean": 0.99370735,
+      "fold_std_ddof1": 0.0015592811103998987
+    },
+    "selected_regime": {
+      "point": 0.79373632,
+      "ci95": [
+        0.78763192025,
+        0.7995501225
+      ],
+      "bootstrap_std_ddof1": 0.0030523327359549828,
+      "fold_aurocs": [
+        0.7936510000000001,
+        0.7918105000000001,
+        0.8039067499999999,
+        0.78466775,
+        0.795196
+      ],
+      "fold_mean": 0.7938464,
+      "fold_std_ddof1": 0.0069185032354367945
+    },
+    "fixed_L20": {
+      "point": 0.9927761900000001,
+      "ci95": [
+        0.9916358201250001,
+        0.99385979525
+      ],
+      "bootstrap_std_ddof1": 0.000582500469736481,
+      "fold_aurocs": [
+        0.99417175,
+        0.9937315,
+        0.9909760000000001,
+        0.99075975,
+        0.9943455000000002
+      ],
+      "fold_mean": 0.9927969000000001,
+      "fold_std_ddof1": 0.0017767602943982211
+    }
+  },
+  "primary_delta": {
+    "point": 0.0009226599999999641,
+    "ci95": [
+      0.0005694467499999717,
+      0.0012651932500000241
+    ],
+    "bootstrap_std_ddof1": 0.0001751247887449575
+  },
+  "rounds": 2000,
+  "seed": 1701,
+  "CI_conditions_on_fixed_nested_OOF_predictions": true,
+  "selection_and_retraining_uncertainty_not_rebootstrapped": true,
+  "n_pairs": 10000,
+  "n_sequences": 20000,
+  "selected_layers": [
+    5,
+    5,
+    5,
+    5,
+    5
+  ],
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "baseline_feature_count": 34,
+  "regime_signal_supported": true,
+  "incremental_value_supported": true,
+  "scope": "historically_used_HaluEval_nested_internal_validation_not_fresh_independent_test"
+}

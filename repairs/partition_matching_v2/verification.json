@@ -1,0 +1,39 @@
+{
+  "status": "engineering_v2_passed",
+  "new_boundary_tests_passed": 8,
+  "unittest_passed": 74,
+  "core_tests_passed": 5,
+  "total_tests_passed": 79,
+  "execution_v2_sha256": "5320c76a1756b29076ebe4d2f2aa83b21390ee9a78b715b8481c1554f709d5dc",
+  "unchanged_gates": {
+    "dtype": "bfloat16",
+    "attention_implementation": "eager",
+    "tf32": false,
+    "minimum_free_GPU_GiB": 30,
+    "repeatability_max_abs_logit_error": 0.0,
+    "native_recipient_activation_repeatability": "exact",
+    "matching_relative_output_norm_tolerance": 0.02,
+    "matching_max_norm_only_updates": 4,
+    "matching_scale_range": [
+      0.25,
+      4.0
+    ],
+    "matching_counts": "both assigned coordinate count and actual nonzero native changed count equal target",
+    "random_sampling": "single deterministic sample per seed from disjoint coordinates, stratified by baseline native delta nonzero; no score input and no score-dependent retries",
+    "engineering_seed_scored": 0,
+    "engineering_all_random_seeds_must_be_matchable": true,
+    "engineering_calibration": "all 8 cases baseline C/K and alpha-zero C/K before computing any intervention candidate scores"
+  },
+  "v1_execution_and_source_files_unchanged": true,
+  "frozen_data_files_unchanged": true,
+  "latest_run_source_fingerprints_verified": true,
+  "v1_known_coordinate_draws_reproduced": 64,
+  "real_model_forward_calls": 96,
+  "development_forward_calls": 0,
+  "confirmation_forward_calls": 0,
+  "matched_combinations_passed": 128,
+  "exit_code": 0,
+  "GPU_memory_returned_to_observed_background_MiB": 6242,
+  "preflight_test_log_sha256": "d32b89341ed31bc404c167d7d51fc8f949fea6b2b424ce74d0a164594d78e898",
+  "result_file_sha256": "9079bb83dc0c597eb21aa2e81dc4ce9835cc9531aeac073e61afdd6ce8a6999b"
+}

@@ -1,0 +1,304 @@
+#!/usr/bin/env python
+"""s21: Attention entropy analysis (optimized, batched).
+
+Computes attention entropy per layer for correct vs hallucinated answers.
+Uses batching to speed up processing.
+
+Usage:
+    python scripts/s21_attention.py --subtask qa --n-pairs 0
+"""
+from __future__ import annotations
+import argparse, sys, logging, json
+from pathlib import Path
+import numpy as np, pandas as pd
+
+import torch
+import torch.nn.functional as F
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+
+from grm.config import load_cfg, work_root
+from grm.utils import set_seed, gpu_info
+from grm.pairs import build_chat_prefix
+
+
+def compute_attention_entropy(model, token_ids, cfg_attn, device, layer_indices=None):
+    """Compute attention entropy for specified layers.
+
+    Args:
+        token_ids: list of token ids (prefix + answer)
+        layer_indices: which layers to analyze, or None for all
+    Returns:
+        dict: layer_idx -> avg_entropy (float)
+    """
+    if layer_indices is None:
+        layer_indices = list(range(cfg_attn.num_hidden_layers))
+
+    n_heads = cfg_attn.num_attention_heads
+    n_kv_heads = cfg_attn.num_key_value_heads
+    head_dim = cfg_attn.head_dim
+    n_rep = n_heads // n_kv_heads
+
+    full = torch.tensor([token_ids], dtype=torch.long, device=device)
+    seq_len = len(token_ids)
+
+    # Forward pass to get hidden states
+    with torch.no_grad():
+        out = model(input_ids=full, output_hidden_states=True)
+    hidden_states = out.hidden_states
+
+    layer_entropies = {}
+
+    for layer_idx in layer_indices:
+        if layer_idx >= len(hidden_states) - 1:
+            continue
+        h = hidden_states[layer_idx].to(device)
+        layer = model.model.layers[layer_idx]
+
+        q = layer.self_attn.q_proj(h)
+        k = layer.self_attn.k_proj(h)
+
+        q = q.view(1, seq_len, n_heads, head_dim).transpose(1, 2)
+        k = k.view(1, seq_len, n_kv_heads, head_dim).transpose(1, 2)
+        k = k.repeat_interleave(n_rep, dim=1)
+
+        scores = torch.matmul(q, k.transpose(-2, -1)) / np.sqrt(head_dim)
+        attn_weights = torch.softmax(scores, dim=-1)  # (1, heads, seq, seq)
+
+        # Average entropy across all positions and heads
+        # Entropy of each row (each token's attention distribution)
+        ent = -(attn_weights * torch.log(attn_weights + 1e-10)).sum(dim=-1)  # (1, heads, seq)
+        avg_ent = ent.mean().item()
+        layer_entropies[layer_idx] = avg_ent
+
+    return layer_entropies
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default=None)
+    ap.add_argument("--workdir", default="experiments/attention_analysis")
+    ap.add_argument("--subtask", default="qa", choices=["qa", "dialogue"])
+    ap.add_argument("--n-pairs", type=int, default=0)
+    ap.add_argument("--max-new", type=int, default=50)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--gpu-id", default="2")
+    # Analysis options
+    ap.add_argument("--layers", type=str, default="0,5,10,15,20,25,30,35",
+                    help="Comma-separated layer indices to analyze")
+    ap.add_argument("--batch-size", type=int, default=4,
+                    help="Number of sequences to process in parallel")
+    args = ap.parse_args()
+    import os
+    os.environ["CUDA_VISIBLE_DEVICES"] = str(args.gpu_id)
+
+    cfg = load_cfg(args.config)
+    root = work_root(cfg, args.workdir)
+    res = root / "results"
+    res.mkdir(parents=True, exist_ok=True)
+    set_seed(args.seed)
+    logger = logging.getLogger("s21_attn")
+    logging.basicConfig(level=logging.INFO)
+    logger.info("loaded model on %s", gpu_info())
+
+    layer_indices = [int(x) for x in args.layers.split(",")]
+    print(f"Analyzing layers: {layer_indices}")
+
+    # Load data
+    if args.subtask == "qa":
+        path = "/home/wyj/test/surface_bias_study/repos/HaluEval/data/qa_data.json"
+        recs = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+        pairs = []
+        max_idx = len(recs) if args.n_pairs == 0 else args.n_pairs
+        for i, r in enumerate(recs[:max_idx]):
+            correct = r.get("right_answer", "")
+            hallucinated = r.get("hallucinated_answer", "")
+            if correct and hallucinated:
+                pairs.append({
+                    "pair_id": f"qa-{i}",
+                    "prompt": r.get("question", ""),
+                    "correct": correct,
+                    "hallucinated": hallucinated,
+                })
+    else:
+        path = "/home/wyj/test/surface_bias_study/repos/HaluEval/data/dialogue_data.json"
+        recs = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+        pairs = []
+        max_idx = len(recs) if args.n_pairs == 0 else args.n_pairs
+        for i, r in enumerate(recs[:max_idx]):
+            right = r.get("right_response", "")
+            hall = r.get("hallucinated_response", "")
+            if right and hall:
+                pairs.append({
+                    "pair_id": f"dlg-{i}",
+                    "prompt": r.get("dialogue_history", ""),
+                    "correct": right,
+                    "hallucinated": hall,
+                })
+    print(f"[{args.subtask}] {len(pairs)} pairs loaded")
+
+    tok = AutoTokenizer.from_pretrained(cfg["model_name"], padding_side="left")
+    model = AutoModelForCausalLM.from_pretrained(
+        cfg["model_name"], torch_dtype=torch.bfloat16,
+        device_map=cfg.get("device", "cuda"),
+        attn_implementation="eager",
+    )
+    cfg_attn = model.config
+    device = next(model.parameters()).device
+
+    # Pre-tokenize all prompts
+    print("Pre-tokenizing prompts...")
+    prompt_data = []
+    for p in pairs:
+        chat = tok.apply_chat_template(
+            [{"role": "user", "content": p["prompt"]}],
+            tokenize=False, add_generation_prompt=True)
+        prefix_ids = tok(chat, return_tensors="pt")["input_ids"][0].tolist()
+        c_ids = tok(p["correct"], add_special_tokens=False)["input_ids"][:args.max_new]
+        h_ids = tok(p["hallucinated"], add_special_tokens=False)["input_ids"][:args.max_new]
+        prompt_data.append({
+            "pair_id": p["pair_id"],
+            "prompt": p["prompt"],
+            "prefix": prefix_ids,
+            "correct_ids": c_ids,
+            "halluc_ids": h_ids,
+        })
+
+    # Process in batches
+    all_results = []
+    layer_stats = {li: {"correct": [], "halluc": []} for li in layer_indices}
+
+    batch_size = min(args.batch_size, len(prompt_data))
+    for batch_start in range(0, len(prompt_data), batch_size):
+        batch = prompt_data[batch_start:batch_start + batch_size]
+        batch_idx = batch_start // batch_size
+        print(f"[{batch_start+1}/{len(prompt_data)}] Batch {batch_idx}...", end=" ", flush=True)
+
+        for pd_item in batch:
+            try:
+                # Correct answer
+                full_c = pd_item["prefix"] + pd_item["correct_ids"]
+                ents_c = compute_attention_entropy(
+                    model, full_c, cfg_attn, device, layer_indices)
+
+                # Hallucinated answer
+                full_h = pd_item["prefix"] + pd_item["halluc_ids"]
+                ents_h = compute_attention_entropy(
+                    model, full_h, cfg_attn, device, layer_indices)
+
+                # Store results
+                for li in layer_indices:
+                    layer_stats[li]["correct"].append(ents_c.get(li, np.nan))
+                    layer_stats[li]["halluc"].append(ents_h.get(li, np.nan))
+
+                all_results.append({
+                    "pair_id": pd_item["pair_id"],
+                    "prompt": pd_item["prompt"],
+                    "c_n_tokens": len(pd_item["correct_ids"]),
+                    "h_n_tokens": len(pd_item["halluc_ids"]),
+                })
+                for li in layer_indices:
+                    all_results[-1][f"c_ent_L{li}"] = ents_c.get(li, np.nan)
+                    all_results[-1][f"h_ent_L{li}"] = ents_h.get(li, np.nan)
+                    all_results[-1][f"ent_diff_L{li}"] = ents_h.get(li, np.nan) - ents_c.get(li, np.nan)
+
+                # Average entropy across analyzed layers
+                c_avg = np.mean([ents_c.get(li, np.nan) for li in layer_indices])
+                h_avg = np.mean([ents_h.get(li, np.nan) for li in layer_indices])
+                all_results[-1]["avg_ent_correct"] = c_avg
+                all_results[-1]["avg_ent_halluc"] = h_avg
+                all_results[-1]["avg_ent_diff"] = h_avg - c_avg
+
+            except Exception as e:
+                logger.warning("Failed %s: %s", pd_item["pair_id"], e)
+                continue
+
+        print(f"done")
+
+    if not all_results:
+        raise RuntimeError("no results")
+
+    df = pd.DataFrame(all_results)
+    df.to_csv(res / "attention_results.csv", index=False)
+
+    # ── Summary ────────────────────────────────────────────────
+    print(f"\n=== Attention Entropy Results ({len(df)} pairs) ===")
+
+    # Overall average entropy
+    print(f"\n--- Average entropy across layers {layer_indices} ---")
+    c_avg = df["avg_ent_correct"].mean()
+    h_avg = df["avg_ent_halluc"].mean()
+    diff = h_avg - c_avg
+    print(f"  Correct:  {c_avg:.4f}")
+    print(f"  Halluc:   {h_avg:.4f}")
+    print(f"  Diff:     {diff:+.4f}")
+
+    # Per-layer analysis
+    print(f"\n--- Per-layer entropy ---")
+    print(f"  {'Layer':>6s} {'Correct':>10s} {'Halluc':>10s} {'Diff':>8s} {'t-stat':>8s} {'p-value':>10s}")
+    print("  " + "-"*55)
+    from scipy import stats
+    sig_layers = []
+    for li in layer_indices:
+        c_vals = df[f"c_ent_L{li}"].dropna().values
+        h_vals = df[f"h_ent_L{li}"].dropna().values
+        n = min(len(c_vals), len(h_vals))
+        if n < 10:
+            continue
+        # Pairwise t-test
+        t_stat, p_val = stats.ttest_rel(h_vals[:n], c_vals[:n])
+        d = h_vals[:n].mean() - c_vals[:n].mean()
+        sig = "✓" if p_val < 0.05 else ""
+        if p_val < 0.05:
+            sig_layers.append(li)
+        print(f"  {li:>6d} {c_vals[:n].mean():>10.4f} {h_vals[:n].mean():>10.4f} "
+              f"{d:>+8.4f} {t_stat:>8.1f} {p_val:>10.2e} {sig}")
+
+    # Within-pair delta
+    print(f"\n--- Within-pair entropy diff ---")
+    diffs = df["avg_ent_diff"].dropna().values
+    if len(diffs) > 0:
+        mean_d = diffs.mean()
+        sem_d = diffs.std() / np.sqrt(len(diffs))
+        t_d = mean_d / sem_d
+        print(f"  mean diff: {mean_d:+.4f}")
+        print(f"  CI: [{mean_d-1.96*sem_d:.4f}, {mean_d+1.96*sem_d:.4f}]")
+        print(f"  t-stat: {t_d:.1f}")
+        print(f"  diff>0: {(diffs>0).mean()*100:.1f}% pairs")
+        print(f"  diff<0: {(diffs<0).mean()*100:.1f}% pairs")
+
+    # AUC
+    from sklearn.metrics import roc_auc_score
+    labels = []
+    preds = []
+    for _, r in df.iterrows():
+        if not np.isnan(r["avg_ent_correct"]) and not np.isnan(r["avg_ent_halluc"]):
+            labels.extend([0, 1])
+            preds.extend([r["avg_ent_correct"], r["avg_ent_halluc"]])
+    if labels:
+        labels = np.array(labels)
+        preds = np.array(preds)
+        auc = roc_auc_score(labels, preds)
+        print(f"\n  AUC(avg_entropy): {auc:.4f}")
+
+    # Per-layer AUC
+    print(f"\n--- Per-layer AUC ---")
+    for li in layer_indices:
+        c_vals = df[f"c_ent_L{li}"].dropna().values
+        h_vals = df[f"h_ent_L{li}"].dropna().values
+        n = min(len(c_vals), len(h_vals))
+        if n < 10:
+            continue
+        labels = [0]*n + [1]*n
+        preds = list(c_vals[:n]) + list(h_vals[:n])
+        auc = roc_auc_score(labels, preds)
+        print(f"  Layer {li}: AUC={auc:.4f}")
+
+    logger.info("done: %d pairs, sig_layers=%s", len(df), str(sig_layers))
+    print(f"\nSaved: {res / 'attention_results.csv'}")
+
+
+if __name__ == "__main__":
+    main()

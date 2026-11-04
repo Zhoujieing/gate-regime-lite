@@ -1,0 +1,6 @@
+{
+  "source_run": "partition_validation_v1",
+  "source_hash_file_sha256": "c370917dd3aca5aabcf21022f67fe241ef99463d3293f1cd617278cae679724c",
+  "model_metadata_equal": true,
+  "fresh_full_rehash": false
+}

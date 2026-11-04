@@ -1,0 +1,14 @@
+{
+  "case_ids": [
+    "development-000",
+    "development-001",
+    "development-009",
+    "development-008",
+    "development-016",
+    "development-017",
+    "development-025",
+    "development-024"
+  ],
+  "development_only": true,
+  "selected_before_pilot_forward": true
+}

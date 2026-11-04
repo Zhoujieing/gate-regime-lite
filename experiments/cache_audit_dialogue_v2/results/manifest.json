@@ -1,0 +1,12 @@
+{
+  "identity": {
+    "protocol": "cache_audit_v2",
+    "task": "dialogue",
+    "input_sha256": "5908e554b90e14a7455e5a1a5953b9007612716c2cbd9a5cdab4f838028b4cb0"
+  },
+  "command": [
+    "-"
+  ],
+  "python": "3.10.21",
+  "created_utc": "2026-11-02T17:54:07.446914+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "incomplete",
+  "heartbeat_utc": "2026-11-02T14:01:40.571616+00:00",
+  "previous": {
+    "status": "loading_model",
+    "heartbeat_utc": "2026-11-02T14:01:35.126407+00:00",
+    "pending": 10000,
+    "total": 10000
+  },
+  "reason": "process exited before successful completion; inspect log/traceback"
+}

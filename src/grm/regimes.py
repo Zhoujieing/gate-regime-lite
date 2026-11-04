@@ -9,14 +9,13 @@ For a SwiGLU MLP:
     v = W_up h
     o = SiLU(g) * v
 
-The sign of ``g`` says whether the gate is open, the sign of ``v`` says
-whether the content is positive or negative, and the sign of the product
-``o`` is their product.  The four mutually exclusive regimes are:
+Signs are algebraic coordinates, not factual or semantic labels. Negative
+SiLU values are generally nonzero. The four mutually exclusive regimes are:
 
-    pp: g > 0,  v > 0   main task (gate open, positive content)
-    pn: g > 0,  v <= 0  negative-polarity semantics (gate open, negative content)
-    np: g <= 0, v > 0   gate-closed dud (gate shut, positive content)
-    nn: g <= 0, v <= 0  double-negative echo (gate shut, negative content -> positive output)
+    pp: g > 0,  v > 0   positive product
+    pn: g > 0,  v <= 0  nonpositive product
+    np: g <= 0, v > 0   nonpositive product
+    nn: g <= 0, v <= 0  nonnegative product (double-negative case)
 
 All statistics are computed in float32 even when the model runs in bf16.
 In bf16 the four rho values sum to 1 only to about 1e-2, which is enough to
@@ -71,6 +70,7 @@ def regime_stats(
     v: torch.Tensor,
     topk: int = 32,
     eps: float = EPS,
+    product: torch.Tensor | None = None,
 ) -> Tuple[Dict[str, torch.Tensor], torch.Tensor]:
     """Compute per-position regime statistics.
 
@@ -91,7 +91,11 @@ def regime_stats(
     """
     g = g.float()
     v = v.float()
-    o = F.silu(g) * v
+    # Capture callers pass the actual tensor entering down_proj. This also
+    # observes interventions and the model's native-dtype multiplication.
+    o = F.silu(g) * v if product is None else product.float()
+    if o.shape != g.shape or v.shape != g.shape:
+        raise ValueError("gate, up and actual product shapes must agree")
     a = o.abs()
     mass = a.sum(-1).clamp_min(eps)
 

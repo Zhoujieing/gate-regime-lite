@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "n_pairs": 10000,
+  "n_sequences": 20000,
+  "answer_truncations": 0,
+  "rho_sum_max_error": 1.4901161216052117e-07,
+  "nonfinite_rho_or_logit_features": 0,
+  "np_self_loop_missing_by_class": {
+    "correct": 6116,
+    "halluc": 1009
+  },
+  "features_sha256": "84b9266905467a1b18689347efc7db89f8958cc2ae0e00f09c83bc794f29dc9e"
+}

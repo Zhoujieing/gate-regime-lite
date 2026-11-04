@@ -1,0 +1,18 @@
+{
+  "status": "complete_and_independently_verified",
+  "protocol_sha256": "869ce3e4b759d15dc06c9b5e5435c46847acc85d3ecb152be903b94c02c6a0ea",
+  "selected_layers": [
+    5,
+    5,
+    5,
+    5,
+    5
+  ],
+  "incremental_value_supported": true,
+  "result": "../experiments/qwen25_halueval_nested_v1/RESULTS.md",
+  "real_forward_calls": 20000,
+  "GPU_forward_calls_on_resume": 0,
+  "initial_analysis_failure_preserved": true,
+  "frozen_protocol_unchanged": true,
+  "no_new_dataset_or_generation_experiment": true
+}

@@ -1,0 +1,55 @@
+{
+  "protocol_id": "partition_path_pilot_v1",
+  "scope": "exploratory_reuse_of_development_not_confirmation",
+  "selected_case_ids": [
+    "development-000",
+    "development-001",
+    "development-009",
+    "development-008",
+    "development-016",
+    "development-017",
+    "development-025",
+    "development-024"
+  ],
+  "selection_rule": "minimum case_id within each template_id x target_fact_position first/last; metadata only; all outcomes already previously seen",
+  "dtype": "bfloat16",
+  "attention_implementation": "eager",
+  "tf32": false,
+  "readouts": [
+    "original_native_lm_head_gold_minus_foil",
+    "FP32_linear_arithmetic_on_same_native_final_norm_hidden_and_same_native_two_candidate_weight_rows"
+  ],
+  "phase_A": {
+    "n_cases": 8,
+    "forwards_per_case": 12,
+    "total_forwards": 96,
+    "conditions": [
+      "baseline_C_K",
+      "alpha_zero_final_block_last_position_residual_both_directions",
+      "full_final_block_last_position_residual_swap_both_directions",
+      "full_L20_all_positions_residual_swap_both_directions",
+      "original_L20_full_MLP_branch_last_position_swap_both_directions",
+      "final_block_changed_city_positions_joint_residual_swap_both_directions"
+    ],
+    "required_native_checks": {
+      "baseline_scores_equal_recorded_development": "exact",
+      "alpha_zero_logits_equal_recipient": "exact",
+      "final_block_last_position_logits_equal_donor_at_readout": "exact",
+      "L20_full_sequence_logits_equal_donor_at_readout": "exact",
+      "final_block_earlier_positions_logits_equal_recipient_at_readout": "exact"
+    },
+    "stop_on_failed_control": true,
+    "automatic_advance": false
+  },
+  "FP32_readout_is_not_full_model_FP32": true,
+  "execution_id": "partition_path_phase_a_v1",
+  "allowed_stage": "phase_A_only",
+  "frozen_before_real_forward": true,
+  "minimum_free_GPU_GiB": 30,
+  "bootstrap_rounds": 10000,
+  "bootstrap_seed": 1701,
+  "FP32_CPU_audit_absolute_tolerance": 0.0001,
+  "require_original_MLP_scores_exact": true,
+  "do_not_run_phase_B_or_C": true,
+  "do_not_run_confirmation": true
+}

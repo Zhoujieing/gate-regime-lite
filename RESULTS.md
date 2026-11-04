@@ -1,3 +1,5 @@
+> 修复状态（2026-11-02）：以下为历史记录，含已撤回的算法与机制结论。当前口径以 README.md、REPORT_EVIDENCE.md 和 REPAIR_REPORT.md 为准；旧数值不是 v2 复验结果。
+
 # gate-regime-lite 结果摘要
 
 ## 结论先行

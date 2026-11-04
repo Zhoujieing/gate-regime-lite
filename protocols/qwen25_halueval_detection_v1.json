@@ -1,0 +1,62 @@
+{
+  "protocol_id": "qwen25_halueval_detection_v1",
+  "status": "prepared_not_executed",
+  "task": "offline_teacher_forced_answer_level_binary_detection",
+  "model": "Qwen2.5-7B-Instruct",
+  "dataset": "RUCAIBox/HaluEval qa_data.json",
+  "label_0": "right_answer",
+  "label_1": "hallucinated_answer",
+  "prompt": "Knowledge: {knowledge}\nQuestion: {question}",
+  "primary_layer_zero_based": 20,
+  "regime_features": [
+    "rho_pp",
+    "rho_pn",
+    "rho_np",
+    "rho_nn",
+    "np_self_loop"
+  ],
+  "baseline_features": [
+    "n_tokens",
+    "logprob_mean",
+    "logprob_sum",
+    "entropy_mean",
+    "top1_prob_mean",
+    "logit_gap_mean",
+    "abs_mass"
+  ],
+  "classifier": "LogisticRegression(C=0.5,class_weight=balanced), train-fold median imputation and standardization",
+  "evaluation": "identical five-fold StratifiedGroupKFold by pair_id; OOF AUROC; 2000 paired-group bootstrap rounds, seed1701",
+  "stages": {
+    "smoke": {
+      "n_pairs": 20,
+      "nominal_forwards": 40
+    },
+    "pilot": {
+      "n_pairs": 1000,
+      "nominal_forwards": 2000
+    },
+    "full": {
+      "n_pairs": 10000,
+      "nominal_forwards": 20000
+    }
+  },
+  "not_claimed": [
+    "independent_locked_test",
+    "token_error_onset",
+    "free_generation_factuality",
+    "causal_explanation",
+    "hallucination_mitigation"
+  ],
+  "advance_rules": [
+    "no extraction failure; no hidden truncation; report all exclusions",
+    "pilot is exploratory; choose no best seed/layer from full OOF results",
+    "regime signal: AUROC lower95CI >0.5",
+    "incremental detection evidence: baseline+regime minus baseline lower95CI >0; report size without changing criteria",
+    "any tuned choice requires nested CV or separate frozen train/validation/test evaluation"
+  ],
+  "raw_transition_threshold_not_classifier_threshold": true,
+  "old_partition_causal_gates_unchanged": true,
+  "config_sha256": "3d4193ce52c734c7a8be314d20e8cc47276713d9a6750b27902355e19d922f17",
+  "run_wrapper_sha256": "fdbbdef32ed40fc15e1cae0ce3dfa8452c08cb4234e99da4e567caf4d827cab7",
+  "real_model_forward_calls": 0
+}

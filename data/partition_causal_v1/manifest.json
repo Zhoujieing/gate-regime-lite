@@ -1,0 +1,39 @@
+{
+  "protocol_id": "partition_causal_v1",
+  "identity": {
+    "protocol_sha256": "3eb4a269e1522afa60b71b050e5c63b19fcae2481fbc96adc438cdd88b8fce6b",
+    "generator_sha256": "2bf67724b9c859ce47f5a6f5e0f09057c0f277fc8f9aa94b4b8a1fa6a91e860c",
+    "template_sha256": "f2ee8e9e95a2dbd289979cac06cd5e691e84393dae91c2f7bb9872215642a4b6",
+    "tokenizer_sha256": {
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "merges_sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model_config_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+    "versions": {
+      "python": "3.10.21",
+      "transformers": "4.51.3",
+      "tokenizers": "0.21.4"
+    },
+    "file_sha256": {
+      "engineering.jsonl": "a5d284612f6418c0a4ccd9299e8b72668d588dc0523a8bb0c471697da5c78714",
+      "development.jsonl": "f3685e49ebc33a22cd158fc1254f0876464180158071e54a65329cd6e6c6e46b",
+      "confirmation.jsonl": "c95915ae722fd5c1c8fdcdeda1d8a94e6f5944a2a67c007cf53cdae60cad729e",
+      "confirmation_reserve.jsonl": "845141bd2eb5a05addab621920dc8f5375fbaf208258bbe98f6bde1f866b520d",
+      "unrelated.jsonl": "e8598eb30bf632f34f039e534bcb2246a1e4619362ee7f8d74e4011576199aa2"
+    }
+  },
+  "counts": {
+    "engineering": 8,
+    "development": 32,
+    "confirmation": 64,
+    "confirmation_reserve": 64,
+    "unrelated": 16
+  },
+  "model_weights_loaded": false,
+  "model_forward_calls": 0,
+  "model_outputs_used": false,
+  "confirmation_status": "hash_frozen_not_used_for_selection_not_access_control",
+  "unrelated_probes_are_parent_linked_not_independent": true
+}

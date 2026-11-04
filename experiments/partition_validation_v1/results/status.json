@@ -1,0 +1,6 @@
+{
+  "status": "stopped_at_gate",
+  "heartbeat_utc": "2026-11-02T11:15:48.541353+00:00",
+  "error": "GateFailure: engineering matched control gate failed; inspect calibration record",
+  "confirmation_forward_calls": 0
+}

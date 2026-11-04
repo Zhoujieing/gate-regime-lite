@@ -1,0 +1,16 @@
+{
+  "status": "passed_before_GPU_inference",
+  "unit_tests": 84,
+  "core_tests": 5,
+  "outer_test_label_and_feature_perturbation_invariance_test_passed": true,
+  "native_FP32_and_BF16_multilayer_capture_matches_original": true,
+  "sources": {
+    "src/grm/nested_layers.py": "1c751e279cf87ad04701b2a3ee015e74cb43cd780ed4a6ae58e33fe3f511f8b7",
+    "src/grm/multilayer_capture.py": "5da1eb3a60334af4642b33b2982ac092476a42f2db4d2e9be81043b09bef3eda",
+    "src/grm/nested_layer_run.py": "fe16728af86ae48281aec35fb5c8edaa68b206ed79367e84adf43cf5e6706677",
+    "scripts/s33_nested_layer_detection.py": "1869494171847e98517b6245e4e2b85780a816327feffdd647acd1885c7cbbaf",
+    "protocols/qwen25_halueval_nested_layers_v1.json": "869ce3e4b759d15dc06c9b5e5435c46847acc85d3ecb152be903b94c02c6a0ea",
+    "scripts/nested_layer_worker_v1.sh": "d110a25313e1d7ad836f7394aa0f95d190eb28445d91c5a8500b0fac9c89d00a",
+    "scripts/launch_nested_layer_v1.sh": "fd695fed6c72a98646c9be1e0b93d49d2cfc581a07f997a7b6f52b112faeb7a1"
+  }
+}

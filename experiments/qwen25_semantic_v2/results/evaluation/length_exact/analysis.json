@@ -1,0 +1,136 @@
+{
+  "seed": 0,
+  "bootstrap_rounds": 200,
+  "folds": 5,
+  "split": "StratifiedGroupKFold_by_pair_id",
+  "feature_groups": {
+    "length": [
+      "n_tokens"
+    ],
+    "semantic": [
+      "cosine_sim_mean",
+      "cosine_sim_std",
+      "semantic_drift",
+      "norm_mean",
+      "norm_std",
+      "norm_trend"
+    ],
+    "regime": [
+      "rho_pp",
+      "rho_pn",
+      "rho_np",
+      "rho_nn",
+      "np_self_loop"
+    ],
+    "activation": [
+      "abs_mass"
+    ],
+    "logit": [
+      "logprob_mean",
+      "logprob_sum",
+      "entropy_mean",
+      "top1_prob_mean",
+      "logit_gap_mean"
+    ],
+    "baseline": [
+      "n_tokens",
+      "logprob_mean",
+      "logprob_sum",
+      "entropy_mean",
+      "top1_prob_mean",
+      "logit_gap_mean",
+      "abs_mass"
+    ],
+    "full": [
+      "n_tokens",
+      "logprob_mean",
+      "logprob_sum",
+      "entropy_mean",
+      "top1_prob_mean",
+      "logit_gap_mean",
+      "abs_mass",
+      "rho_pp",
+      "rho_pn",
+      "rho_np",
+      "rho_nn",
+      "np_self_loop",
+      "cosine_sim_mean",
+      "cosine_sim_std",
+      "semantic_drift",
+      "norm_mean",
+      "norm_std",
+      "norm_trend"
+    ],
+    "regime+semantic": [
+      "rho_pp",
+      "rho_pn",
+      "rho_np",
+      "rho_nn",
+      "np_self_loop",
+      "cosine_sim_mean",
+      "cosine_sim_std",
+      "semantic_drift",
+      "norm_mean",
+      "norm_std",
+      "norm_trend"
+    ],
+    "length+semantic": [
+      "n_tokens",
+      "cosine_sim_mean",
+      "cosine_sim_std",
+      "semantic_drift",
+      "norm_mean",
+      "norm_std",
+      "norm_trend"
+    ],
+    "baseline+regime": [
+      "n_tokens",
+      "logprob_mean",
+      "logprob_sum",
+      "entropy_mean",
+      "top1_prob_mean",
+      "logit_gap_mean",
+      "abs_mass",
+      "rho_pp",
+      "rho_pn",
+      "rho_np",
+      "rho_nn",
+      "np_self_loop"
+    ],
+    "baseline+semantic": [
+      "n_tokens",
+      "logprob_mean",
+      "logprob_sum",
+      "entropy_mean",
+      "top1_prob_mean",
+      "logit_gap_mean",
+      "abs_mass",
+      "cosine_sim_mean",
+      "cosine_sim_std",
+      "semantic_drift",
+      "norm_mean",
+      "norm_std",
+      "norm_trend"
+    ],
+    "semantic_pre": [
+      "pre_cosine_sim_mean",
+      "pre_cosine_sim_std",
+      "pre_semantic_drift",
+      "pre_norm_mean",
+      "pre_norm_std",
+      "pre_norm_trend"
+    ],
+    "semantic_pre_no_boundary": [
+      "pre_no_boundary_cosine_sim_mean",
+      "pre_no_boundary_cosine_sim_std",
+      "pre_no_boundary_semantic_drift",
+      "pre_no_boundary_norm_mean",
+      "pre_no_boundary_norm_std",
+      "pre_no_boundary_norm_trend"
+    ]
+  },
+  "input_rows": 396,
+  "complete_pair_rows": 396,
+  "legacy": false,
+  "interpretation": "development associations only; no causal, onset or online claims"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "verified_identical_input_restored",
+  "original_path": "/home/wyj/test/surface_bias_study/repos/HaluEval/data/qa_data.json",
+  "canonical_project_path": "/home/wyj/test/idea1/gate_regime_lite/data/raw/halueval/qa_data.json",
+  "source_url": "https://raw.githubusercontent.com/RUCAIBox/HaluEval/main/data/qa_data.json",
+  "sha256": "89ed139ec5e3a3169a0b30e45569ac1283846f76f27f7bb5e908ee6deed57e88",
+  "original_path_is_symlink": true,
+  "source_code_unchanged": true,
+  "collection_features_unchanged": true,
+  "new_GPU_forward_calls": 0
+}

@@ -1,0 +1,338 @@
+#!/usr/bin/env python
+"""s22: Granger causality between regime and hallucination.
+
+Tests whether regime changes GRANGER-cause hallucination (i.e., regime
+changes precede and predict hallucination tokens).
+
+Method:
+  For each pair, we have:
+    - Regime sequence R = [r_1, r_2, ..., r_T] (np_self_loop at each token)
+    - Hallucination indicator H = [0, 0, ..., 1, 1, ...] (0=correct token, 1=halluc token)
+  
+  Granger test: Does past R predict current H, beyond past H?
+    Model 1: H_t = α + Σβ_i*H_{t-i} + Σγ_i*R_{t-i} + ε_t
+    Model 2: H_t = α + Σβ_i*H_{t-i} + ε_t
+  
+  If Model 1 fits significantly better, R Granger-causes H.
+
+Usage:
+    python scripts/s22_granger.py --subtask qa --n-pairs 0
+"""
+from __future__ import annotations
+import argparse, sys, logging, json
+from pathlib import Path
+import numpy as np, pandas as pd
+from scipy import stats
+
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+
+from grm.config import load_cfg, work_root
+from grm.hooks import RegimeCapture
+from grm.utils import set_seed, gpu_info
+from grm.pairs import build_chat_prefix, post_answer_slice
+
+FAMS = ["rho_pp", "rho_pn", "rho_np", "rho_nn"]
+
+
+def compute_regime_sequence(model, tok, cfg, prompt_text, answer_text, max_new=50):
+    """Compute per-token regime sequence during teacher-forcing."""
+    device = cfg.get("device", "cuda")
+    prefix = build_chat_prefix(tok, prompt_text, cfg.get("system_prompt", ""))
+    ans_ids = tok(answer_text, add_special_tokens=False)["input_ids"][:max_new]
+    if not ans_ids:
+        return None
+    full_ids = prefix + ans_ids
+    n_prefix = len(prefix)
+    n_ans = len(ans_ids)
+    full = torch.tensor([full_ids], dtype=torch.long, device=device)
+    sl = post_answer_slice(n_prefix, n_ans)
+
+    with torch.no_grad(), RegimeCapture(
+        model, cfg["layer_ids"], sl=sl, topk=8, check=False, save_topk=False,
+    ) as cap:
+        model(input_ids=full, attention_mask=torch.ones_like(full), use_cache=False)
+
+    lids = [int(x) for x in cfg["layer_ids"]]
+    nfeat = len(lids) * len(FAMS)
+    feat_per_step = np.zeros((n_ans, nfeat), dtype=np.float64)
+    for li, lid in enumerate(lids):
+        arr = cap.out[lid]
+        for fi, fam in enumerate(FAMS):
+            if fam in arr:
+                feat_per_step[:, li * len(FAMS) + fi] = np.asarray(arr[fam], dtype=np.float64)
+
+    # Dominant regime per token (Layer 20)
+    layer_idx = lids.index(20) if 20 in lids else 0
+    rho_layer = feat_per_step[:, layer_idx * len(FAMS):(layer_idx + 1) * len(FAMS)]
+    dom = np.argmax(rho_layer, axis=1)  # (n_ans,)
+
+    # P(np->np) per token (sliding window)
+    window = 10
+    np_loop_seq = np.zeros(n_ans)
+    for t in range(window, n_ans):
+        sub = dom[t-window:t]
+        np_count = np.sum(sub == 2)
+        np_starts = np.sum(np.logical_and(sub == 2, np.arange(len(sub)) > 0))
+        if np_starts == 0:
+            np_starts = 1
+        np_loop_seq[t] = np_count / max(np_starts, 1)
+    # Fill early tokens with first valid value
+    for t in range(min(window, n_ans)):
+        np_loop_seq[t] = np_loop_seq[min(window, n_ans-1)] if n_ans > 0 else 0
+
+    return {
+        "n_tokens": n_ans,
+        "np_loop_seq": np_loop_seq,
+        "dom_seq": dom,
+    }
+
+
+def granger_test(x, y, max_lag=5):
+    """Simple Granger causality test: does x Granger-cause y?
+    
+    Returns F-statistic and p-value.
+    """
+    n = min(len(x), len(y))
+    if n < max_lag + 5:
+        return np.nan, np.nan
+    
+    x = x[:n]
+    y = y[:n]
+    
+    # Restricted model: y_t = α + Σβ_i*y_{t-i} + ε_t
+    # Unrestricted: y_t = α + Σβ_i*y_{t-i} + Σγ_i*x_{t-i} + ε_t
+    
+    Y = y[max_lag:]
+    
+    # Build design matrices
+    X_restricted = np.column_stack([np.ones(len(Y))] + [y[max_lag-1-i][:-max_lag+i] if i < max_lag else y[max_lag-1-i][max_lag-i:] for i in range(max_lag)])
+    # Simpler approach
+    X_restricted = np.column_stack([np.ones(len(Y))] + [Y[:len(Y)-i] if False else y[max_lag-1-(max_lag-1-i):n-1-(max_lag-1-i)] for i in range(max_lag)])
+    
+    # Let me use a simpler approach with numpy
+    def build_lagged(X, max_lag):
+        n = len(X)
+        mat = []
+        for lag in range(1, max_lag + 1):
+            mat.append(X[lag:n])
+        return np.column_stack(mat) if mat else np.zeros((n - max_lag, 0))
+    
+    y_lagged = build_lagged(y, max_lag)
+    x_lagged = build_lagged(x, max_lag)
+    
+    Y_valid = y[max_lag:]
+    X_r = np.column_stack([np.ones(len(Y_valid)), y_lagged])
+    X_u = np.column_stack([np.ones(len(Y_valid)), y_lagged, x_lagged])
+    
+    # OLS
+    def ols(Y, X):
+        try:
+            beta = np.linalg.lstsq(X, Y, rcond=None)[0]
+            resid = Y - X @ beta
+            ss_res = np.sum(resid ** 2)
+            ss_tot = np.sum((Y - np.mean(Y)) ** 2)
+            return beta, ss_res, ss_tot
+        except:
+            return None, np.inf, np.inf
+    
+    _, ss_res_r, _ = ols(Y_valid, X_r)
+    beta_u, ss_res_u, _ = ols(Y_valid, X_u)
+    
+    if ss_res_u >= ss_res_r or len(Y_valid) <= X_u.shape[1]:
+        return np.nan, np.nan
+    
+    # F-test
+    n = len(Y_valid)
+    k_r = X_r.shape[1]
+    k_u = X_u.shape[1]
+    F = ((ss_res_r - ss_res_u) / (k_u - k_r)) / (ss_res_u / (n - k_u))
+    p = 1 - stats.f.cdf(F, k_u - k_r, n - k_u)
+    
+    return F, p
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default=None)
+    ap.add_argument("--workdir", default="experiments/granger_causality")
+    ap.add_argument("--subtask", default="qa", choices=["qa"])
+    ap.add_argument("--n-pairs", type=int, default=200)  # Smaller for speed
+    ap.add_argument("--max-new", type=int, default=30)
+    ap.add_argument("--max-lag", type=int, default=5)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--gpu-id", default="2")
+    args = ap.parse_args()
+    import os
+    os.environ["CUDA_VISIBLE_DEVICES"] = str(args.gpu_id)
+
+    cfg = load_cfg(args.config)
+    root = work_root(cfg, args.workdir)
+    res = root / "results"
+    res.mkdir(parents=True, exist_ok=True)
+    set_seed(args.seed)
+    logger = logging.getLogger("s22_granger")
+    logging.basicConfig(level=logging.INFO)
+    logger.info("loaded model on %s", gpu_info())
+
+    # Load data
+    path = "/home/wyj/test/surface_bias_study/repos/HaluEval/data/qa_data.json"
+    recs = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+    pairs = []
+    max_idx = len(recs) if args.n_pairs == 0 else args.n_pairs
+    for i, r in enumerate(recs[:max_idx]):
+        correct = r.get("right_answer", "")
+        hallucinated = r.get("hallucinated_answer", "")
+        if correct and hallucinated:
+            pairs.append({
+                "pair_id": f"qa-{i}",
+                "prompt": r.get("question", ""),
+                "correct": correct,
+                "hallucinated": hallucinated,
+            })
+    print(f"[qa] {len(pairs)} pairs loaded")
+
+    tok = AutoTokenizer.from_pretrained(cfg["model_name"], padding_side="left")
+    model = AutoModelForCausalLM.from_pretrained(
+        cfg["model_name"], torch_dtype=torch.bfloat16,
+        device_map=cfg.get("device", "cuda"),
+    )
+
+    # Collect regime sequences
+    all_data = []
+    for i, p in enumerate(pairs):
+        prompt = p["prompt"]
+        print(f"[{i+1}/{len(pairs)}] {prompt[:40]}...", end=" ", flush=True)
+        for answer, label in [(p["correct"], "correct"), (p["hallucinated"], "halluc")]:
+            try:
+                result = compute_regime_sequence(model, tok, cfg, prompt, answer, args.max_new)
+                if result is None:
+                    continue
+                all_data.append({
+                    "pair_id": p["pair_id"],
+                    "answer_type": label,
+                    "n_tokens": result["n_tokens"],
+                    "np_loop_seq": result["np_loop_seq"],
+                    "dom_seq": result["dom_seq"].tolist(),
+                })
+            except Exception as e:
+                logger.warning("Failed %s-%s: %s", p["pair_id"], label, e)
+                continue
+        print(f"done")
+
+    if not all_data:
+        raise RuntimeError("no results")
+
+    df = pd.DataFrame(all_data)
+    df.to_pickle(res / "granger_data.pkl")
+
+    # ── Granger causality test ────────────────────────────────
+    print(f"\n=== Granger Causality Analysis ===")
+    print(f"Testing whether regime Granger-causes hallucination")
+    print(f"Max lag: {args.max_lag}")
+
+    # For each pair, compare regime trajectory of correct vs halluc
+    pair_results = []
+    for pid in df["pair_id"].unique():
+        sub = df[df["pair_id"] == pid]
+        if len(sub) != 2:
+            continue
+        c = sub[sub["answer_type"] == "correct"].iloc[0]
+        h = sub[sub["answer_type"] == "halluc"].iloc[0]
+
+        np_c = np.array(c["np_loop_seq"])
+        np_h = np.array(h["np_loop_seq"])
+        n = min(len(np_c), len(np_h))
+        np_c, np_h = np_c[:n], np_h[:n]
+
+        # Define hallucination onset (first token where regime exceeds threshold)
+        threshold = 0.20
+        hall_onset_c = np.where(np_c > threshold)[0]
+        hall_onset_h = np.where(np_h > threshold)[0]
+        onset_c = hall_onset_c[0] if len(hall_onset_c) > 0 else n
+        onset_h = hall_onset_h[0] if len(hall_onset_h) > 0 else n
+
+        # Regime lead time: how many tokens before hallucination onset does
+        # the regime change?
+        # For halluc: regime changes BEFORE the halluc starts
+        # For correct: regime stays low
+
+        # Compute: regime AUC at different lead times
+        lead_times = []
+        for lead in range(0, min(10, n)):
+            if lead >= n:
+                break
+            # Use regime in [0, n-lead-1] to predict halluc in [n-lead, n]
+            # Simplified: compare mean regime in first half vs second half
+            pass
+
+        # Simple measure: regime difference at each position
+        regime_diff = np_h - np_c
+        # When does regime diverge?
+        diverge_idx = np.argmax(np.abs(regime_diff))
+        diverge_at = diverge_idx
+
+        pair_results.append({
+            "pair_id": pid,
+            "n_tokens": n,
+            "onset_c": onset_c,
+            "onset_h": onset_h,
+            "diverge_at": diverge_at,
+            "regime_diff_mean": regime_diff.mean(),
+            "regime_diff_max": np.max(np.abs(regime_diff)),
+        })
+
+    pd.DataFrame(pair_results).to_csv(res / "pair_results.csv", index=False)
+
+    # Summary
+    pr = pd.DataFrame(pair_results)
+    print(f"\n--- Divergence timing ---")
+    print(f"  Mean divergence position: {pr['diverge_at'].mean():.1f} tokens in")
+    print(f"  Median divergence position: {pr['diverge_at'].median():.1f}")
+    print(f"  Divergence in first 5 tokens: {(pr['diverge_at'] < 5).mean()*100:.1f}%")
+    print(f"  Divergence in first 10 tokens: {(pr['diverge_at'] < 10).mean()*100:.1f}%")
+
+    print(f"\n--- Regime difference ---")
+    print(f"  Mean regime diff (hall-corr): {pr['regime_diff_mean'].mean():+.4f}")
+    print(f"  Max regime diff: {pr['regime_diff_max'].mean():.4f}")
+
+    # Granger-like test: does early regime predict later hallucination?
+    print(f"\n--- Predictive power of early regime ---")
+    for lead in [3, 5, 10]:
+        predicts = []
+        actuals = []
+        for _, r in pr.iterrows():
+            n = r["n_tokens"]
+            if n < lead + 5:
+                continue
+            # Get regime sequence for this pair
+            sub = df[df["pair_id"] == r["pair_id"]]
+            c_sub = sub[sub["answer_type"] == "correct"].iloc[0]
+            h_sub = sub[sub["answer_type"] == "halluc"].iloc[0]
+            np_c = np.array(c_sub["np_loop_seq"])[:n]
+            np_h = np.array(h_sub["np_loop_seq"])[:n]
+
+            # Early regime (first 'lead' tokens)
+            early_regime_c = np_c[:lead].mean()
+            early_regime_h = np_h[:lead].mean()
+
+            # Later outcome (does halluc exceed threshold later?)
+            later_h = np_h[lead:].mean() > 0.20
+            later_c = np_c[lead:].mean() > 0.20
+
+            predicts.extend([early_regime_c, early_regime_h])
+            actuals.extend([0, 1])  # correct=0, halluc=1
+
+        if predicts:
+            auc = roc_auc_score(actuals, predicts)
+            print(f"  Lead={lead}: AUC={auc:.4f} (n={len(predicts)//2} pairs)")
+
+    logger.info("done: %d pairs", len(pr))
+    print(f"\nSaved: {res / 'granger_data.pkl'}")
+
+
+if __name__ == "__main__":
+    main()

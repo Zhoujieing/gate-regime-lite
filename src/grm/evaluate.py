@@ -15,7 +15,7 @@ from sklearn.preprocessing import StandardScaler
 
 def _make_pipeline(C: float = 0.5) -> Pipeline:
     return Pipeline([
-        ("imputer", SimpleImputer(strategy="median")),
+        ("imputer", SimpleImputer(strategy="median", keep_empty_features=True, add_indicator=True)),
         ("scaler", StandardScaler()),
         ("clf", LogisticRegression(
             C=C,
@@ -33,6 +33,7 @@ def group_cv_predict(
     n_splits: int = 5,
     C: float = 0.5,
     seed: int = 0,
+    splits=None,
 ) -> Dict[str, object]:
     """Out-of-fold predictions with pair-grouped stratified CV.
 
@@ -43,28 +44,36 @@ def group_cv_predict(
     y = np.asarray(y).astype(int)
     groups = np.asarray(groups)
     n_groups = len(np.unique(groups))
+    if n_groups < 2 or len(np.unique(y)) != 2:
+        raise ValueError("binary classification needs two classes and at least two groups")
+    if len(X) != len(y) or len(groups) != len(y) or np.isinf(X).any():
+        raise ValueError("inconsistent sample lengths or infinite features")
     n_splits = max(2, min(int(n_splits), n_groups))
     # StratifiedGroupKFold needs at least two groups per class in practice;
     # fall back to GroupKFold if stratification is impossible.
-    try:
+    if splits is None:
         cv = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=seed)
-        splits = list(cv.split(X, y, groups))
-    except Exception:
-        from sklearn.model_selection import GroupKFold
-        cv = GroupKFold(n_splits=n_splits)
         splits = list(cv.split(X, y, groups))
 
     oof = np.full(len(y), np.nan, dtype=np.float64)
     fold_aucs: List[float] = []
-    for tr, te in splits:
+    fold_id = np.full(len(y), -1, dtype=int)
+    for fold, (tr, te) in enumerate(splits):
+        if set(groups[tr]) & set(groups[te]):
+            raise ValueError("pair/group leakage between train and test")
+        if np.any(fold_id[te] >= 0) or len(np.unique(y[tr])) < 2:
+            raise ValueError("overlapping test folds or single-class training fold")
         model = _make_pipeline(C=C)
         model.fit(X[tr], y[tr])
         pred = model.predict_proba(X[te])[:, 1]
         oof[te] = pred
+        fold_id[te] = fold
         if len(np.unique(y[te])) >= 2:
             fold_aucs.append(float(roc_auc_score(y[te], pred)))
 
     mask = np.isfinite(oof)
+    if not mask.all():
+        raise ValueError("cross-validation did not predict every sample")
     if len(np.unique(y[mask])) >= 2:
         auroc = float(roc_auc_score(y[mask], oof[mask]))
         ap = float(average_precision_score(y[mask], oof[mask]))
@@ -77,6 +86,7 @@ def group_cv_predict(
         "oof": oof,
         "fold_aucs": fold_aucs,
         "n_splits": n_splits,
+        "fold_id": fold_id,
     }
 
 

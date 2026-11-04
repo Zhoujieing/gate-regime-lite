@@ -1,0 +1,17 @@
+{
+  "matched_control_tests_passed": 8,
+  "all_unittest_passed": 66,
+  "legacy_core_passed": 5,
+  "total_passed": 71,
+  "run_status": "stopped_at_engineering_gate",
+  "run_exit_code": 2,
+  "real_model_forward_calls": 16,
+  "development_forward_calls": 0,
+  "confirmation_forward_calls": 0,
+  "frozen_protocol_unchanged": true,
+  "execution_frozen_sha256": "9e23198770f9376f87ac8f91924b69681e85d96fbe173dc2660717f14d966e2c",
+  "source_fingerprints_match_run": true,
+  "CPU_bf16_rounding_explanation_verified": true,
+  "test_log_sha256": "d39b66d9ce1fb0fe4551856bcf796ea5e641b043e76db42fb635fd1b0df0adcf",
+  "core_log_sha256": "c79043621df625bcbbd04b4e093c7a7087788cd600c951db31f62d79a2222227"
+}

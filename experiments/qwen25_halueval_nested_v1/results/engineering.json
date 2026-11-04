@@ -1,0 +1,9 @@
+{
+  "n_pairs": 20,
+  "all_reference_checks_passed": true,
+  "L20_cache_checks_passed": true,
+  "median_pair_seconds": 0.09180477913469076,
+  "estimated_collection_seconds": 1377.0716870203614,
+  "peak_allocated_bytes": 15298354688,
+  "budget_seconds": 7200
+}

@@ -1,0 +1,89 @@
+{
+  "seed": 0,
+  "bootstrap_rounds": 200,
+  "folds": 5,
+  "split": "StratifiedGroupKFold_by_pair_id",
+  "feature_groups": {
+    "length": [
+      "n_tokens"
+    ],
+    "semantic": [
+      "cosine_sim_mean",
+      "cosine_sim_std",
+      "semantic_drift",
+      "norm_mean",
+      "norm_std",
+      "norm_trend"
+    ],
+    "regime": [
+      "rho_pp",
+      "rho_pn",
+      "rho_np",
+      "rho_nn"
+    ],
+    "activation": [
+      "abs_mass"
+    ],
+    "baseline": [
+      "n_tokens",
+      "abs_mass"
+    ],
+    "full": [
+      "n_tokens",
+      "abs_mass",
+      "rho_pp",
+      "rho_pn",
+      "rho_np",
+      "rho_nn",
+      "cosine_sim_mean",
+      "cosine_sim_std",
+      "semantic_drift",
+      "norm_mean",
+      "norm_std",
+      "norm_trend"
+    ],
+    "regime+semantic": [
+      "rho_pp",
+      "rho_pn",
+      "rho_np",
+      "rho_nn",
+      "cosine_sim_mean",
+      "cosine_sim_std",
+      "semantic_drift",
+      "norm_mean",
+      "norm_std",
+      "norm_trend"
+    ],
+    "length+semantic": [
+      "n_tokens",
+      "cosine_sim_mean",
+      "cosine_sim_std",
+      "semantic_drift",
+      "norm_mean",
+      "norm_std",
+      "norm_trend"
+    ],
+    "baseline+regime": [
+      "n_tokens",
+      "abs_mass",
+      "rho_pp",
+      "rho_pn",
+      "rho_np",
+      "rho_nn"
+    ],
+    "baseline+semantic": [
+      "n_tokens",
+      "abs_mass",
+      "cosine_sim_mean",
+      "cosine_sim_std",
+      "semantic_drift",
+      "norm_mean",
+      "norm_std",
+      "norm_trend"
+    ]
+  },
+  "input_rows": 20000,
+  "complete_pair_rows": 20000,
+  "legacy": true,
+  "interpretation": "development associations only; no causal, onset or online claims"
+}

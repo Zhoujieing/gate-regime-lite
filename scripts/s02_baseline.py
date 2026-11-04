@@ -15,7 +15,7 @@ from tqdm import tqdm
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-from grm.config import load_cfg
+from grm.config import load_cfg, work_root
 from grm.data import ensure_halueval, load_halueval_records
 from grm.hooks import RegimeCapture
 from grm.model_io import load_model, model_device
@@ -27,12 +27,15 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=None)
     ap.add_argument("--n-texts", type=int, default=None)
+    ap.add_argument("--workdir", default="experiments/baseline_v2")
     args = ap.parse_args()
 
     cfg = load_cfg(args.config)
+    root = work_root(cfg, args.workdir)
+    (root / "data" / "processed").mkdir(parents=True, exist_ok=True)
     n_texts = int(args.n_texts if args.n_texts is not None else cfg["baseline_texts"])
     set_seed(cfg["seed"])
-    logger = setup_logging("s02_baseline", str(PROJECT_ROOT / "results" / "logs" / "s02_baseline.log"))
+    logger = setup_logging("s02_baseline", str(root / "results" / "logs" / "s02_baseline.log"))
 
     path, prov = ensure_halueval(cfg, cfg.get("subtask", "qa"))
     records = load_halueval_records(path, cfg.get("subtask", "qa"))
@@ -92,7 +95,7 @@ def main() -> None:
                 "max": float(arr.max()),
             })
     df = pd.DataFrame(rows)
-    out_path = PROJECT_ROOT / "data" / "processed" / "baseline_quantiles.parquet"
+    out_path = root / "data" / "processed" / "baseline_quantiles.parquet"
     df.to_parquet(out_path, index=False)
 
     summary = {
@@ -109,7 +112,7 @@ def main() -> None:
         },
         "provenance": prov,
     }
-    save_json(summary, PROJECT_ROOT / "results" / "baseline_summary.json")
+    save_json(summary, root / "results" / "baseline_summary.json")
 
     logger.info("baseline summary: %s", summary)
     print("\nBASELINE PASSED")

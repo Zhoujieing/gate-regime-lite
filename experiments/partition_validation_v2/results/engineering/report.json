@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "n_cases": 8,
+  "scope": "engineering_not_scientific_confirmation",
+  "total_forward_calls": 96,
+  "gpu_peak_allocated_bytes": 16793858560,
+  "forward_seconds_median": 0.04816599749028683,
+  "forward_seconds_p95": 0.05324121052399278,
+  "execution_id": "partition_execution_v2",
+  "allowed_stage": "engineering_only",
+  "thresholds_unchanged": true,
+  "development_forward_calls": 0,
+  "confirmation_forward_calls": 0
+}

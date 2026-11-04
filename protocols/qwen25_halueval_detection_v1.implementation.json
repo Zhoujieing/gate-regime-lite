@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "frozen_protocol_sha256": "645948dad291ce5f3c8c646f9548eb4ca38c3ff14b0f182693eabe68411fa954",
+  "n_pairs_full": 10000,
+  "real_model_forward_calls_total": 22040,
+  "regime_signal_supported": true,
+  "incremental_detection_value_supported": false,
+  "independent_locked_test": false,
+  "source_data_identity_verified": true,
+  "result": "../experiments/qwen25_halueval_detection_v1/RESULTS.md",
+  "summary": "../experiments/qwen25_halueval_detection_v1/final_summary.json",
+  "GPU_released_to_background_MiB": 6242
+}

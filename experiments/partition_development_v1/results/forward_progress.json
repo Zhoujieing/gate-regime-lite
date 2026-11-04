@@ -1,0 +1,7 @@
+{
+  "stage": "development",
+  "case_id": "development-031",
+  "operation": "ablation_K_to_C",
+  "forward_calls": 1452,
+  "last_forward_seconds": 0.049455082044005394
+}

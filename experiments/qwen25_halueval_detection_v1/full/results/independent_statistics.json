@@ -1,0 +1,134 @@
+{
+  "status": "passed",
+  "stage": "full",
+  "n_pairs": 10000,
+  "bootstrap_rounds": 2000,
+  "seed": 1701,
+  "models": {
+    "length": {
+      "pooled_oof_auroc": 0.9582769299999998,
+      "bootstrap_ci95": [
+        0.955539743875,
+        0.960967811875
+      ],
+      "bootstrap_auroc_std_ddof1": 0.0013802171750903103,
+      "fold_aurocs": [
+        0.9553624999999999,
+        0.9576023749999999,
+        0.9575429999999999,
+        0.9567285,
+        0.965878625
+      ],
+      "fold_auroc_mean": 0.9586229999999999,
+      "fold_auroc_std_ddof1": 0.004155483125680185,
+      "within_pair_concordance": 0.966,
+      "within_pair_ties": 198
+    },
+    "regime": {
+      "pooled_oof_auroc": 0.94009644,
+      "bootstrap_ci95": [
+        0.93693842575,
+        0.94330815325
+      ],
+      "bootstrap_auroc_std_ddof1": 0.0016198656498310612,
+      "fold_aurocs": [
+        0.94286625,
+        0.939006,
+        0.94032975,
+        0.93268525,
+        0.94558525
+      ],
+      "fold_auroc_mean": 0.9400945,
+      "fold_auroc_std_ddof1": 0.004846857074434943,
+      "within_pair_concordance": 0.9519,
+      "within_pair_ties": 0
+    },
+    "logit": {
+      "pooled_oof_auroc": 0.9835294700000001,
+      "bootstrap_ci95": [
+        0.981734268,
+        0.98524839975
+      ],
+      "bootstrap_auroc_std_ddof1": 0.0008965683062365459,
+      "fold_aurocs": [
+        0.9850747499999999,
+        0.9823645000000001,
+        0.9812892499999999,
+        0.9805345,
+        0.9886725000000001
+      ],
+      "fold_auroc_mean": 0.9835870999999999,
+      "fold_auroc_std_ddof1": 0.003322936495970122,
+      "within_pair_concordance": 0.9872,
+      "within_pair_ties": 0
+    },
+    "activation": {
+      "pooled_oof_auroc": 0.6139404799999999,
+      "bootstrap_ci95": [
+        0.60757857275,
+        0.62056669
+      ],
+      "bootstrap_auroc_std_ddof1": 0.0034034089409621243,
+      "fold_aurocs": [
+        0.61532025,
+        0.618413375,
+        0.61502075,
+        0.608886,
+        0.612326125
+      ],
+      "fold_auroc_mean": 0.6139933000000001,
+      "fold_auroc_std_ddof1": 0.0035783200870397915,
+      "within_pair_concordance": 0.6332,
+      "within_pair_ties": 0
+    },
+    "baseline": {
+      "pooled_oof_auroc": 0.990826145,
+      "bootstrap_ci95": [
+        0.989569714,
+        0.9920911729999999
+      ],
+      "bootstrap_auroc_std_ddof1": 0.0006484851266094366,
+      "fold_aurocs": [
+        0.99167925,
+        0.991081,
+        0.98926475,
+        0.9882612500000001,
+        0.9938750000000001
+      ],
+      "fold_auroc_mean": 0.9908322500000001,
+      "fold_auroc_std_ddof1": 0.0021854467721154785,
+      "within_pair_concordance": 0.9938,
+      "within_pair_ties": 0
+    },
+    "baseline+regime": {
+      "pooled_oof_auroc": 0.9909014500000001,
+      "bootstrap_ci95": [
+        0.989617711625,
+        0.9922069571250001
+      ],
+      "bootstrap_auroc_std_ddof1": 0.0006518565185582492,
+      "fold_aurocs": [
+        0.99169975,
+        0.99138775,
+        0.9892137499999999,
+        0.9883619999999999,
+        0.99388025
+      ],
+      "fold_auroc_mean": 0.9909087,
+      "fold_auroc_std_ddof1": 0.0021819655588483314,
+      "within_pair_concordance": 0.9933,
+      "within_pair_ties": 0
+    }
+  },
+  "baseline_plus_regime_delta": {
+    "point": 7.5305000000081e-05,
+    "ci95": [
+      -0.00017122725000002782,
+      0.0003341439999999636
+    ],
+    "bootstrap_std_ddof1": 0.00013070346612457757
+  },
+  "method": "paired group frequency weights; pre-sorted tie-aware Mann-Whitney AUROC; independently matches sklearn expanded-resample output",
+  "CI_conditions_on_fixed_OOF_predictions_not_retraining": true,
+  "fold_std_is_descriptive_not_seed_uncertainty": true
+}

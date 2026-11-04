@@ -48,6 +48,7 @@ class RegimeCapture:
         check: bool = False,
         save_topk: bool = True,
         topk_positions: int = 32,
+        save_tensors: bool = False,
     ):
         self.model = model
         self.layer_ids = list(layer_ids)
@@ -56,37 +57,40 @@ class RegimeCapture:
         self.check = check
         self.save_topk = save_topk
         self.topk_positions = int(topk_positions)
+        self.save_tensors = save_tensors
         self.out: Dict[int, Dict[str, torch.Tensor]] = {}
         self._handles: List[Any] = []
+        self._pending = {}
 
     def _select(self, x: torch.Tensor) -> torch.Tensor:
         if x.dim() == 2:
             x = x.unsqueeze(0)
+        if x.dim() != 3 or x.shape[0] != 1:
+            raise ValueError("RegimeCapture supports batch size 1; never silently drops batch rows")
         if self.sl is None:
             return x
         if isinstance(self.sl, slice):
             return x[:, self.sl, :]
         if isinstance(self.sl, int):
-            return x[:, self.sl : self.sl + 1, :]
+            return x[:, self.sl, :].unsqueeze(1)
         return x[:, self.sl, :]
 
-    def _hook(self, layer_id: int):
-        def fn(module: torch.nn.Module, inputs, output):
-            if not inputs:
-                return
-            x = self._select(inputs[0])
-            if x.shape[1] == 0:
-                return
-            x2 = x[0]  # [T, d_model]
-            # Keep the model dtype for the linear layers, then compute the
-            # statistics in float32.
-            g = module.gate_proj(x2).float()
-            v = module.up_proj(x2).float()
-            stats, o = regime_stats(g, v, topk=self.topk)
+    def _projection(self, layer_id, name):
+        def fn(module, inputs, output):
+            self._pending.setdefault(layer_id, {})[name] = self._select(output)[0].detach()
+        return fn
+
+    def _down_input(self, layer_id):
+        def fn(module, inputs):
+            actual = self._select(inputs[0])[0]
+            pending = self._pending[layer_id]
+            g, v = pending["gate"], pending["up"]
+            stats, o = regime_stats(g, v, topk=self.topk, product=actual)
+            stats["gate_abs_mean"] = g.float().abs().mean(-1)
+            stats["up_abs_mean"] = v.float().abs().mean(-1)
+            stats["gate_mean"] = g.float().mean(-1)
             if self.check:
                 check_completeness(stats)
-
-            stats["input_abs_mean"] = x2.abs().mean(-1).float()
 
             if self.save_topk and o.numel() > 0:
                 k = min(self.topk, o.shape[-1])
@@ -103,18 +107,38 @@ class RegimeCapture:
                 name: value.detach().float().cpu()
                 for name, value in stats.items()
             }
+            if self.save_tensors:
+                self.out[layer_id].update({"actual_gate": g.float().cpu(),
+                                          "actual_up": v.float().cpu(),
+                                          "actual_product": actual.detach().float().cpu()})
+            self._pending.pop(layer_id, None)
+        return fn
+
+    def _mlp_output(self, layer_id):
+        def fn(module, inputs, output):
+            if layer_id not in self.out:
+                raise RuntimeError("MLP did not call gate/up/down projections")
+            x, y = self._select(inputs[0])[0], self._select(output)[0]
+            self.out[layer_id]["input_abs_mean"] = x.detach().float().abs().mean(-1).cpu()
+            self.out[layer_id]["mlp_output_abs_mean"] = y.detach().float().abs().mean(-1).cpu()
+            if self.save_tensors:
+                self.out[layer_id]["actual_mlp_output"] = y.detach().float().cpu()
         return fn
 
     def __enter__(self):
         for layer_id in self.layer_ids:
             mlp = self.model.model.layers[layer_id].mlp
-            self._handles.append(mlp.register_forward_hook(self._hook(layer_id)))
+            self._handles.append(mlp.gate_proj.register_forward_hook(self._projection(layer_id, "gate")))
+            self._handles.append(mlp.up_proj.register_forward_hook(self._projection(layer_id, "up")))
+            self._handles.append(mlp.down_proj.register_forward_pre_hook(self._down_input(layer_id)))
+            self._handles.append(mlp.register_forward_hook(self._mlp_output(layer_id)))
         return self
 
     def __exit__(self, *args):
         for h in self._handles:
             h.remove()
         self._handles.clear()
+        self._pending.clear()
         return False
 
 

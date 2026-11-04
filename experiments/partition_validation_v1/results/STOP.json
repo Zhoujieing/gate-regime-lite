@@ -1,0 +1,6 @@
+{
+  "status": "stopped_at_gate",
+  "reason": "GateFailure: engineering matched control gate failed; inspect calibration record",
+  "thresholds_relaxed": false,
+  "traceback": "Traceback (most recent call last):\n  File \"/home/wyj/test/idea1/gate_regime_lite/src/grm/partition_experiment.py\", line 298, in main\n    engine.engineering(rows(\"engineering\"))\n  File \"/home/wyj/test/idea1/gate_regime_lite/src/grm/partition_experiment.py\", line 138, in engineering\n    raise GateFailure(\"engineering matched control gate failed; inspect calibration record\")\ngrm.partition_experiment.GateFailure: engineering matched control gate failed; inspect calibration record\n"
+}

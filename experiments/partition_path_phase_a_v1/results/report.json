@@ -1,0 +1,369 @@
+{
+  "n_cases": 8,
+  "path_controls_passed": true,
+  "conditions": {
+    "zero": {
+      "native": {
+        "rescue": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        },
+        "damage": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        },
+        "bidirectional_effect": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        }
+      },
+      "fp32_head": {
+        "rescue": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        },
+        "damage": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        },
+        "bidirectional_effect": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        }
+      },
+      "paired_fp32_minus_native": {
+        "rescue": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        },
+        "damage": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        },
+        "bidirectional_effect": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        }
+      }
+    },
+    "final_residual": {
+      "native": {
+        "rescue": {
+          "n": 8,
+          "mean": 5.7265625,
+          "ci_lo": 3.8125,
+          "ci_hi": 7.8046875,
+          "std_ddof1": 3.07076826633592
+        },
+        "damage": {
+          "n": 8,
+          "mean": 5.7265625,
+          "ci_lo": 3.8125,
+          "ci_hi": 7.8046875,
+          "std_ddof1": 3.07076826633592
+        },
+        "bidirectional_effect": {
+          "n": 8,
+          "mean": 5.7265625,
+          "ci_lo": 3.8125,
+          "ci_hi": 7.8046875,
+          "std_ddof1": 3.07076826633592
+        }
+      },
+      "fp32_head": {
+        "rescue": {
+          "n": 8,
+          "mean": 5.693393707275391,
+          "ci_lo": 3.767948091030121,
+          "ci_hi": 7.774690634012219,
+          "std_ddof1": 3.0803818170009185
+        },
+        "damage": {
+          "n": 8,
+          "mean": 5.693393707275391,
+          "ci_lo": 3.767948091030121,
+          "ci_hi": 7.774690634012219,
+          "std_ddof1": 3.0803818170009185
+        },
+        "bidirectional_effect": {
+          "n": 8,
+          "mean": 5.693393707275391,
+          "ci_lo": 3.767948091030121,
+          "ci_hi": 7.774690634012219,
+          "std_ddof1": 3.0803818170009185
+        }
+      },
+      "paired_fp32_minus_native": {
+        "rescue": {
+          "n": 8,
+          "mean": -0.033168792724609375,
+          "ci_lo": -0.07530139684677124,
+          "ci_hi": 0.0006439685821533203,
+          "std_ddof1": 0.06021699034254215
+        },
+        "damage": {
+          "n": 8,
+          "mean": -0.033168792724609375,
+          "ci_lo": -0.07530139684677124,
+          "ci_hi": 0.0006439685821533203,
+          "std_ddof1": 0.06021699034254215
+        },
+        "bidirectional_effect": {
+          "n": 8,
+          "mean": -0.033168792724609375,
+          "ci_lo": -0.07530139684677124,
+          "ci_hi": 0.0006439685821533203,
+          "std_ddof1": 0.06021699034254215
+        }
+      }
+    },
+    "sequence_residual": {
+      "native": {
+        "rescue": {
+          "n": 8,
+          "mean": 5.7265625,
+          "ci_lo": 3.8125,
+          "ci_hi": 7.8046875,
+          "std_ddof1": 3.07076826633592
+        },
+        "damage": {
+          "n": 8,
+          "mean": 5.7265625,
+          "ci_lo": 3.8125,
+          "ci_hi": 7.8046875,
+          "std_ddof1": 3.07076826633592
+        },
+        "bidirectional_effect": {
+          "n": 8,
+          "mean": 5.7265625,
+          "ci_lo": 3.8125,
+          "ci_hi": 7.8046875,
+          "std_ddof1": 3.07076826633592
+        }
+      },
+      "fp32_head": {
+        "rescue": {
+          "n": 8,
+          "mean": 5.693393707275391,
+          "ci_lo": 3.767948091030121,
+          "ci_hi": 7.774690634012219,
+          "std_ddof1": 3.0803818170009185
+        },
+        "damage": {
+          "n": 8,
+          "mean": 5.693393707275391,
+          "ci_lo": 3.767948091030121,
+          "ci_hi": 7.774690634012219,
+          "std_ddof1": 3.0803818170009185
+        },
+        "bidirectional_effect": {
+          "n": 8,
+          "mean": 5.693393707275391,
+          "ci_lo": 3.767948091030121,
+          "ci_hi": 7.774690634012219,
+          "std_ddof1": 3.0803818170009185
+        }
+      },
+      "paired_fp32_minus_native": {
+        "rescue": {
+          "n": 8,
+          "mean": -0.033168792724609375,
+          "ci_lo": -0.07530139684677124,
+          "ci_hi": 0.0006439685821533203,
+          "std_ddof1": 0.06021699034254215
+        },
+        "damage": {
+          "n": 8,
+          "mean": -0.033168792724609375,
+          "ci_lo": -0.07530139684677124,
+          "ci_hi": 0.0006439685821533203,
+          "std_ddof1": 0.06021699034254215
+        },
+        "bidirectional_effect": {
+          "n": 8,
+          "mean": -0.033168792724609375,
+          "ci_lo": -0.07530139684677124,
+          "ci_hi": 0.0006439685821533203,
+          "std_ddof1": 0.06021699034254215
+        }
+      }
+    },
+    "whole_mlp": {
+      "native": {
+        "rescue": {
+          "n": 8,
+          "mean": 0.03125,
+          "ci_lo": -0.21875,
+          "ci_hi": 0.265625,
+          "std_ddof1": 0.37648515432692886
+        },
+        "damage": {
+          "n": 8,
+          "mean": 0.0234375,
+          "ci_lo": -0.1484375,
+          "ci_hi": 0.1875,
+          "std_ddof1": 0.26078842512383754
+        },
+        "bidirectional_effect": {
+          "n": 8,
+          "mean": 0.02734375,
+          "ci_lo": -0.078125,
+          "ci_hi": 0.12890625,
+          "std_ddof1": 0.1588511172619102
+        }
+      },
+      "fp32_head": {
+        "rescue": {
+          "n": 8,
+          "mean": 0.026564598083496094,
+          "ci_lo": -0.2362043857574463,
+          "ci_hi": 0.25519847869873047,
+          "std_ddof1": 0.3758166986845529
+        },
+        "damage": {
+          "n": 8,
+          "mean": 0.015038013458251953,
+          "ci_lo": -0.13161945343017578,
+          "ci_hi": 0.14240370988845807,
+          "std_ddof1": 0.21260008859370114
+        },
+        "bidirectional_effect": {
+          "n": 8,
+          "mean": 0.020801305770874023,
+          "ci_lo": -0.09955596923828125,
+          "ci_hi": 0.14391596317291255,
+          "std_ddof1": 0.18786428699709945
+        }
+      },
+      "paired_fp32_minus_native": {
+        "rescue": {
+          "n": 8,
+          "mean": -0.004685401916503906,
+          "ci_lo": -0.08232784271240234,
+          "ci_hi": 0.08998227119445801,
+          "std_ddof1": 0.1363881833744437
+        },
+        "damage": {
+          "n": 8,
+          "mean": -0.008399486541748047,
+          "ci_lo": -0.06544992923736573,
+          "ci_hi": 0.04805819988250728,
+          "std_ddof1": 0.08809755894048087
+        },
+        "bidirectional_effect": {
+          "n": 8,
+          "mean": -0.0065424442291259766,
+          "ci_lo": -0.04082205593585968,
+          "ci_hi": 0.03357112407684326,
+          "std_ddof1": 0.05909479207380066
+        }
+      }
+    },
+    "structural_null": {
+      "native": {
+        "rescue": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        },
+        "damage": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        },
+        "bidirectional_effect": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        }
+      },
+      "fp32_head": {
+        "rescue": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        },
+        "damage": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        },
+        "bidirectional_effect": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        }
+      },
+      "paired_fp32_minus_native": {
+        "rescue": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        },
+        "damage": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        },
+        "bidirectional_effect": {
+          "n": 8,
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "std_ddof1": 0.0
+        }
+      }
+    }
+  },
+  "phase_B_forward_calls": 0,
+  "phase_C_forward_calls": 0,
+  "confirmation_forward_calls": 0,
+  "old_partition_advance_passed": false,
+  "scope": "exploratory_path_calibration_not_evidence_for_np_specificity",
+  "full_forward_calls": 96,
+  "gpu_peak_allocated_bytes": 16420190720,
+  "forward_seconds_median": 0.058478955179452896
+}

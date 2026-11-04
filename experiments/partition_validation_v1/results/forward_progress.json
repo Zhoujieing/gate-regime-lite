@@ -1,0 +1,7 @@
+{
+  "stage": "engineering",
+  "case_id": "engineering-003",
+  "operation": "zero_K_to_C",
+  "forward_calls": 16,
+  "last_forward_seconds": 0.04755592159926891
+}

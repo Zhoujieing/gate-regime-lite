@@ -1,0 +1,9 @@
+{
+  "legacy_rows": 20000,
+  "fully_saved_trajectories": 19388,
+  "excluded_incomplete_trajectories": 612,
+  "measurement_repaired": false,
+  "invalid_attention_excluded": true,
+  "semantic_prompt_boundary_still_contaminated": true,
+  "scope": "exploratory cache audit only; new model/data extraction has not been run"
+}

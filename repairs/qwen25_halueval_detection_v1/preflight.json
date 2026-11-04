@@ -1,0 +1,17 @@
+{
+  "status": "data_and_local_tokenizer_preflight_passed",
+  "model_path": "/home/wyj/test/iti/models/Qwen2.5-7B-Instruct",
+  "dataset_path": "/home/wyj/test/surface_bias_study/repos/HaluEval/data/qa_data.json",
+  "dataset_sha256": "89ed139ec5e3a3169a0b30e45569ac1283846f76f27f7bb5e908ee6deed57e88",
+  "n_pairs": 10000,
+  "n_unique_questions": 10000,
+  "answer_token_min": 1,
+  "answer_token_max": 125,
+  "answers_exceeding_512": 0,
+  "real_model_forward_calls": 0,
+  "GPU_forward_calls": 0,
+  "weights_loaded": false,
+  "random_small_Qwen2_interface_check": "passed",
+  "random_small_model_CPU_forwards": 1,
+  "pretrained_weights_loaded": false
+}

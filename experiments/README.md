@@ -1,3 +1,5 @@
+> 修复状态（2026-11-02）：以下为历史记录，含已撤回的算法与机制结论。当前口径以 README.md、REPORT_EVIDENCE.md 和 REPAIR_REPORT.md 为准；旧数值不是 v2 复验结果。
+
 # 长度匹配复验
 
 主实验（`results/`）的 300 对 HaluEval QA 中，94% 的 pair 幻觉答案更长；答案长度

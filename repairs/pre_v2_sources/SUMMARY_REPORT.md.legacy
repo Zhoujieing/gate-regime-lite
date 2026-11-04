@@ -1,0 +1,156 @@
+# 阶段性总结报告 v2
+
+> 截至 2026-11-02，完整实验结果和关键发现。
+
+---
+
+## 核心结论（给导师的一页纸）
+
+### 一句话
+
+**幻觉的检测信号不在 regime，而在语义空间：正确回答时 hidden state norm 急剧下降（模型"聚焦"），幻觉时 norm 停滞不变。最佳检测器 AUC=0.924。**
+
+### 最强预测特征排名
+
+| 排名 | 特征 | 单特征 AUC | 物理含义 |
+|---|---|---:|---|
+| **1** | **norm_trend** | **0.892** | hidden state norm 的下降斜率 |
+| 2 | warning_count | 0.843 | regime 预警次数 |
+| 3 | cosine_sim | 0.830 | token 间语义相似度 |
+| 4 | np_self_loop | 0.793 | regime np 自循环概率 |
+
+### 最佳组合
+
+| 组合 | CV AUC | 相对提升 |
+|---|---:|---|
+| semantic only（cosine_sim + norm_trend） | **0.916** | — |
+| **regime + semantic** | **0.924** | **+0.008** |
+| regime only | 0.793 | — |
+| attention only | 0.533 | —（随机） |
+
+---
+
+## 机制解释
+
+```
+正确回答：
+  Prompt → MLP 活跃计算 → hidden norm 急剧下降 → token 间语义快速变化
+  → regime 动态迁移（np_self_loop 低）→ 输出正确事实
+
+幻觉回答：
+  Prompt → MLP "低功耗" → hidden norm 停滞 → token 间语义相似
+  → regime 卡在 np 区（np_self_loop 高）→ 输出编造内容
+```
+
+**regime 和 semantic 是同一底层机制的不同观测面：**
+- regime：MLP 层门控状态（内部计算模式）
+- semantic：最终层 hidden state 轨迹（输出表征）
+- 共同前置因素：知识可及性、prompt 难度
+
+---
+
+## 已完成的实验
+
+| 脚本 | 内容 | 规模 | 关键结论 |
+|---|---|---|---|
+| s01-s10 | 静态分类 + 消融 | 300/388/152 对 | regime 有信号但无增量 |
+| s11-s14 | 流式检测 | 5 数据集 | regime 一致优于 logit |
+| s15 | 在线 vs 离线 | 200 对 | regime 自动偏向幻觉 |
+| s16 | 迁移矩阵诊断 | — | Layer 20 P(np→np) 差 +0.264 |
+| s17-s19 | 干预实验 | 20-50 对 | 全部无效（regime 是鲁棒不变量） |
+| **s18** | **全量预警监测** | **10,000 对** | **AUC 0.84，FPR 1.8%** |
+| **s21** | **全量 Attention 熵** | **10,000 对** | **AUC 0.73，主要是长度效应** |
+| **s22** | **因果时序分析** | **200 对** | **regime 差异从早期就存在** |
+| **s23** | **全量 Semantic Drift** | **10,000 对** | **norm_trend AUC 0.89，最强单特征** |
+| **s24** | **多层面整合** | **10,000 对** | **regime+semantic AUC 0.924** |
+
+---
+
+## 关键发现的证据链
+
+```
+发现 1: regime 是幻觉的强预警信号
+  ├─ s18: AUC 0.84, FPR 1.8%, 10,000 对验证
+  └─ s21: regime 与长度 r=0.16（独立信号）
+
+发现 2: norm_trend 是最强单一特征
+  ├─ s23: AUC 0.892, corr=-14.75 vs hall=-0.40
+  └─ 物理含义：正确回答时模型"聚焦"，幻觉时"停滞"
+
+发现 3: Semantic features > Regime features
+  ├─ s24: semantic only AUC=0.916 vs regime only AUC=0.793
+  └─ 边际增量：regime + semantic = 0.924（仅 +0.008）
+
+发现 4: Attention entropy 价值有限
+  ├─ s21: AUC=0.73，主要是长度效应（r=0.69）
+  └─ s24: attention only AUC=0.53（接近随机）
+
+发现 5: regime 不可干预
+  ├─ s17/s17b/s17c: 6 种策略全部无效
+  └─ s19: temperature 切换 96% 输出相同
+```
+
+---
+
+## 关于"可解释性"的诚实评估
+
+### 我们能解释什么
+
+1. **何时产生幻觉**：regime + semantic 特征可以高精度预测（AUC 0.924）
+2. **幻觉时的内部状态**：
+   - MLP 进入低功耗模式（np regime 自循环高）
+   - Hidden state norm 停滞（不收敛）
+   - Token 间语义相似（重复模式）
+3. **哪一层最敏感**：Layer 20/28 的 regime 迁移、最后一层的 hidden state
+
+### 我们不能解释什么
+
+1. **为什么产生幻觉**：没有确立因果方向（regime 是症状还是原因？）
+2. **哪个具体机制导致幻觉**：未深入分析注意力头、token 嵌入、知识存储
+3. **如何预防幻觉**：所有干预策略均失败
+
+### 当前最佳机制假设
+
+```
+共同原因模型：
+  Prompt 难度 / 知识可及性
+      ├──→ MLP 进入低功耗模式 → regime 异常
+      ├──→ Hidden state norm 停滞 → semantic 异常
+      └──→ 输出编造内容 → 幻觉
+
+  （三者都是结果，没有因果链）
+```
+
+---
+
+## 下一步建议
+
+### 优先级 P0（1-2 天）
+
+1. **s25 对抗样本**：构造"明知故犯"样本，验证知识状态假设
+2. **s26 跨模型验证**：在 Llama-3-8B 上复现 norm_trend 信号
+
+### 优先级 P1（3-5 天）
+
+3. **s27 可解释报告生成**：针对单个问题输出自然语言解释
+4. **s28 在线实时检测**：在真实生成循环中部署 regime + semantic 监测
+
+### 优先级 P2（论文级）
+
+5. **注意力头分析**：识别"幻觉特异性 head"
+6. **Token 嵌入分析**：分析幻觉 token 的嵌入空间分布
+7. **SAE 对照实验**：用稀疏自编码器验证 regime 是否捕捉到 SAE 无法捕捉的信息
+
+---
+
+## 文档索引
+
+| 文件 | 内容 |
+|---|---|
+| `SUMMARY_REPORT.md` | 阶段性总结（汇报用） |
+| `REGIME_DESIGN.md` | regime 设计原理详解 |
+| `INTERPRETABLE_PLAN.md` | 可解释性四层面框架 |
+| `FUTURE_PLAN.md` | 下一步研究计划 |
+| `REPORT_EVIDENCE.md` | 实验证据汇总 |
+| `LOG.md`（1105 行） | 完整开发日志 |
+| `experiments/*/results/` | 所有实验数据 |

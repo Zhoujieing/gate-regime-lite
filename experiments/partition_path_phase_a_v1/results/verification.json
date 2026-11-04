@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "n_cases": 8,
+  "full_forward_calls": 96,
+  "native_full_vocabulary_path_control_max_error": 0.0,
+  "original_development_baseline_and_MLP_scores_exact": true,
+  "CPU_FP32_logit_audit_max_error": 3.814697265625e-06,
+  "FP32_audit_tolerance": 0.0001,
+  "readouts_audited_from_native_tensors": 96,
+  "source_hashes_unchanged_since_launch": true,
+  "whole_MLP_precision_difference": {
+    "rescue": {
+      "n": 8,
+      "mean": -0.004685401916503906,
+      "std_ddof1": 0.1363881833744437,
+      "ci_lo": -0.08232784271240234,
+      "ci_hi": 0.08998227119445801
+    },
+    "damage": {
+      "n": 8,
+      "mean": -0.008399486541748047,
+      "std_ddof1": 0.08809755894048087,
+      "ci_lo": -0.06544992923736573,
+      "ci_hi": 0.04805819988250728
+    },
+    "bidirectional_effect": {
+      "n": 8,
+      "mean": -0.0065424442291259766,
+      "std_ddof1": 0.05909479207380066,
+      "ci_lo": -0.04082205593585968,
+      "ci_hi": 0.03357112407684326
+    }
+  },
+  "phase_B_forward_calls": 0,
+  "phase_C_forward_calls": 0,
+  "confirmation_forward_calls": 0,
+  "verification_source_sha256": "e61911a8a5630ae30136923c70f0fa6f5b11ee0d3208d9cd6c0038776c6393ce"
+}

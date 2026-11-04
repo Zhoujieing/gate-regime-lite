@@ -1,0 +1,106 @@
+{
+  "status": "engineering_passed",
+  "case_pairs": 8,
+  "full_forward_calls": 96,
+  "matched_direction_seed_combinations": 128,
+  "exact_native_changed_counts_passed": 128,
+  "max_relative_output_norm_error": 0.014918264290863273,
+  "scale_range_observed": [
+    0.4354421743120517,
+    0.6301189481608959
+  ],
+  "max_norm_updates_used": 1,
+  "floor_used_combinations": 18,
+  "v1_coordinate_draws_compared": 64,
+  "v1_coordinate_draws_identical": true,
+  "repaired_v1_failed_combinations": [
+    {
+      "case_id": "engineering-003",
+      "seed": 2,
+      "recipient": "K",
+      "target_changed_count": 4552,
+      "old_actual_changed_count": 4366,
+      "new_actual_changed_count": 4552,
+      "relative_norm_error": 0.0010977435547154227,
+      "floored_coordinate_count": 186
+    },
+    {
+      "case_id": "engineering-003",
+      "seed": 2,
+      "recipient": "C",
+      "target_changed_count": 4552,
+      "old_actual_changed_count": 4366,
+      "new_actual_changed_count": 4552,
+      "relative_norm_error": 0.0005341286356488174,
+      "floored_coordinate_count": 186
+    },
+    {
+      "case_id": "engineering-003",
+      "seed": 4,
+      "recipient": "K",
+      "target_changed_count": 4552,
+      "old_actual_changed_count": 4361,
+      "new_actual_changed_count": 4552,
+      "relative_norm_error": 0.0022398654551808493,
+      "floored_coordinate_count": 191
+    },
+    {
+      "case_id": "engineering-003",
+      "seed": 4,
+      "recipient": "C",
+      "target_changed_count": 4552,
+      "old_actual_changed_count": 4361,
+      "new_actual_changed_count": 4552,
+      "relative_norm_error": 0.0017425698537003797,
+      "floored_coordinate_count": 191
+    },
+    {
+      "case_id": "engineering-003",
+      "seed": 6,
+      "recipient": "K",
+      "target_changed_count": 4552,
+      "old_actual_changed_count": 4357,
+      "new_actual_changed_count": 4552,
+      "relative_norm_error": 0.002405465188315092,
+      "floored_coordinate_count": 195
+    },
+    {
+      "case_id": "engineering-003",
+      "seed": 6,
+      "recipient": "C",
+      "target_changed_count": 4552,
+      "old_actual_changed_count": 4357,
+      "new_actual_changed_count": 4552,
+      "relative_norm_error": 0.0021588526360935938,
+      "floored_coordinate_count": 195
+    },
+    {
+      "case_id": "engineering-003",
+      "seed": 7,
+      "recipient": "K",
+      "target_changed_count": 4552,
+      "old_actual_changed_count": 4372,
+      "new_actual_changed_count": 4552,
+      "relative_norm_error": 0.0023632710117071467,
+      "floored_coordinate_count": 180
+    },
+    {
+      "case_id": "engineering-003",
+      "seed": 7,
+      "recipient": "C",
+      "target_changed_count": 4552,
+      "old_actual_changed_count": 4372,
+      "new_actual_changed_count": 4552,
+      "relative_norm_error": 0.0016557987705113338,
+      "floored_coordinate_count": 180
+    }
+  ],
+  "max_float32_reconstruction_relative_l2_error": 2.0082072182958655e-07,
+  "zero_dose_logit_error_max": 0.0,
+  "joint_product_equivalence_all_cases": true,
+  "all_gates_unchanged": true,
+  "resampling_used": false,
+  "development_forward_calls": 0,
+  "confirmation_forward_calls": 0,
+  "source_hashes_match_run": true
+}

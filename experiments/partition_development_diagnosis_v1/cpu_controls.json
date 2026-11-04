@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "real_model_forward_calls": 0,
+  "frozen_dataset_forward_calls": 0,
+  "GPU_forward_calls": 0,
+  "synthetic_random_two_layer_Qwen3_CPU_forward_calls": 20,
+  "pretrained_weights_loaded": false,
+  "precision_example": {
+    "native_head_effect": 0.0,
+    "FP32_arithmetic_on_same_BF16_inputs_and_weights_effect": 0.03125,
+    "scope": "constructed_example_not_estimate_of_actual_8B_effect"
+  },
+  "final_residual_positive_control": [
+    {
+      "dtype": "torch.float32",
+      "zero_and_bidirectional_final_residual_max_error": 0.0,
+      "unselected_positions_unchanged": true,
+      "nontrivial_donor_contrast": true,
+      "whole_sequence_residual_donor_logits_exact": true,
+      "last_layer_earlier_position_final_logit_null_exact": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "zero_and_bidirectional_final_residual_max_error": 0.0,
+      "unselected_positions_unchanged": true,
+      "nontrivial_donor_contrast": true,
+      "whole_sequence_residual_donor_logits_exact": true,
+      "last_layer_earlier_position_final_logit_null_exact": true
+    }
+  ],
+  "interpretation": "validates diagnostic controls only; does not establish precision as cause of the development failure"
+}

@@ -1,0 +1,57 @@
+{
+  "execution_id": "partition_development_v1",
+  "base_protocol": "partition_causal_v1",
+  "frozen_before_any_real_model_forward": false,
+  "dtype": "bfloat16",
+  "attention_implementation": "eager",
+  "tf32": false,
+  "minimum_free_GPU_GiB": 30,
+  "repeatability_max_abs_logit_error": 0.0,
+  "native_recipient_activation_repeatability": "exact",
+  "matching_relative_output_norm_tolerance": 0.02,
+  "matching_max_norm_only_updates": 4,
+  "matching_scale_range": [
+    0.25,
+    4.0
+  ],
+  "random_sampling": "single deterministic sample per seed from disjoint coordinates, stratified by baseline native delta nonzero; no score input and no score-dependent retries",
+  "matching_counts": "both assigned coordinate count and actual nonzero native changed count equal target",
+  "engineering_seed_scored": 0,
+  "engineering_all_random_seeds_must_be_matchable": true,
+  "engineering_calibration": "all 8 cases baseline C/K and alpha-zero C/K before computing any intervention candidate scores",
+  "development_advance_gate": {
+    "base_protocol_gates_required": true,
+    "mean_target_rescue_gt": 0.0,
+    "mean_target_damage_gt": 0.0,
+    "mean_specificity_ge_nats": 0.1,
+    "maximum_unmatchable_case_fraction": 0.1,
+    "sample_size_rule_must_fit_128": true,
+    "note": "Additional conservative advance gates fixed before inference; do not relax base protocol or select new candidates."
+  },
+  "unrelated_probe_advance_gate": {
+    "maximum_two_candidate_accuracy_drop": 0.0625,
+    "unit": "parent-linked probes; descriptive safeguard, not independent noninferiority proof"
+  },
+  "matched_subset_policy": "target directional effects use all completed cases; specificity uses cases where all eight seed pairs match; coverage and omitted IDs reported, no outcome-based exclusion",
+  "confirmation": "sample size decided from development before any confirmation access; no optional extension after observing confirmation",
+  "nominal_forward_counts": {
+    "engineering_per_case": 12,
+    "development_per_case": 46,
+    "confirmation_per_case": 36,
+    "unrelated_per_probe": 6
+  },
+  "no_generation_or_training": true,
+  "frozen_before_any_v2_real_model_forward": true,
+  "algorithm_developed_from_v1_engineering_diagnostics": true,
+  "allowed_stage": "development_only",
+  "matching_algorithm": "native_nonzero_floor_v2",
+  "native_projection": "After native quantization, any selected baseline-nonzero delta that vanished is moved exactly one representable step toward donor; unselected and baseline-zero deltas remain unchanged. Then evaluate the original output-norm/count gates.",
+  "scale_range_interpretation": "The proposed scalar remains in [0.25,4]. The native support projection is coordinatewise and is not misrepresented as uniform scaling after projection.",
+  "no_coordinate_resampling": true,
+  "no_model_score_input_to_matching": true,
+  "unchanged_acceptance_gates": true,
+  "do_not_advance_after_engineering": false,
+  "do_not_run_confirmation": true,
+  "frozen_before_any_development_real_model_forward": true,
+  "development_cases": 32
+}

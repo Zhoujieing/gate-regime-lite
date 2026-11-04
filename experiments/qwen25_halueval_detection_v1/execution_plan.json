@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-03T02:09:53.501158+00:00",
+  "authorization": "user requested execution and verification of hallucination detection ability",
+  "stages": [
+    "smoke_20",
+    "pilot_1000",
+    "full_10000"
+  ],
+  "full_stage_prespecified_before_viewing_pilot_metrics": true,
+  "stage_advance_uses_only_engineering_checks": true,
+  "stop_on_extraction_failure_or_truncation_or_identity_mismatch": true,
+  "fixed_layer": 20,
+  "fixed_seed": 1701,
+  "scientific_gates_evaluated_on_fixed_full_stage": "regime AUC lower CI>0.5; baseline+regime minus baseline lower CI>0",
+  "no_layer_seed_threshold_selection_after_results": true,
+  "no_new_causal_intervention_or_hallucination_mitigation_experiment": true
+}

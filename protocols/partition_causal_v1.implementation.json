@@ -1,0 +1,32 @@
+{
+  "frozen_protocol_id": "partition_causal_v1",
+  "frozen_protocol_sha256": "3eb4a269e1522afa60b71b050e5c63b19fcae2481fbc96adc438cdd88b8fce6b",
+  "stage_1_hypothesis_frozen": true,
+  "stage_2_dataset_frozen": true,
+  "stage_3_interfaces_cpu_validated": true,
+  "stage_4_matched_control_experiment_orchestration": true,
+  "real_Qwen3_8B_validation_started": true,
+  "implementation_report": "partition_interfaces_v1.md",
+  "verification": "../repairs/partition_interfaces_v1/verification.json",
+  "note": "The original frozen JSON describes its original preparation stage; it is intentionally not rewritten.",
+  "real_Qwen3_8B_validation_status": "development_completed_advance_failed",
+  "real_model_forward_calls": 1660,
+  "development_forward_calls": 1452,
+  "confirmation_forward_calls": 0,
+  "latest_result": "../experiments/partition_path_phase_a_v1/RESULTS.md",
+  "real_model_forward_calls_by_run": {
+    "partition_validation_v1": 16,
+    "partition_validation_v2": 96,
+    "partition_development_v1": 1452,
+    "partition_path_phase_a_v1": 96
+  },
+  "latest_run_full_forward_calls": 96,
+  "development_offline_diagnosis_completed": true,
+  "development_diagnosis_report": "../experiments/partition_development_diagnosis_v1/RESULTS.md",
+  "path_pilot_proposal": "partition_path_pilot_v1.proposed.json",
+  "path_pilot_real_model_forward_calls": 96,
+  "path_pilot_phase_A_status": "passed",
+  "path_pilot_phase_B_forward_calls": 0,
+  "path_pilot_phase_C_forward_calls": 0,
+  "original_partition_advance_passed": false
+}
